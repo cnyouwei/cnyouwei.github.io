@@ -2,22 +2,80 @@
   "_comment": "Courses shown in the site #teaching hub. published: true generates teaching/<slug>.html; published: false shows a Coming Soon card. The CV is maintained separately in CV.tex and CV.pdf; review both when course details change.",
   "courses": [
     {
-      "slug": "ieda5250",
-      "code": "IEDA5250",
-      "title": "Stochastic Models in Operations Research",
-      "period": "2027 Spring",
-      "institution": "HKUST, Department of Industrial Engineering and Decision Analytics",
-      "summary": "Scheduled for Spring 2027. Course materials will be posted here.",
-      "published": false
-    },
-    {
       "slug": "ieda3250",
       "code": "IEDA3250",
       "title": "Stochastic Models",
-      "period": "2026–present",
+      "period": "2026",
       "institution": "HKUST, Department of Industrial Engineering and Decision Analytics",
-      "summary": "Stochastic-process modeling methods for engineering systems.",
-      "published": false
+      "summary": "An introduction to modeling how engineering systems evolve under uncertainty and how operating decisions affect their performance.",
+      "published": true,
+      "overview": "In Fall 2026, IEDA3250 introduced stochastic processes in discrete and continuous time. Students used Markov chains and Poisson processes to predict the timing of events and study long-run behavior. Queueing and inventory models showed how variability affects waiting times and stock levels. Markov decision processes brought decisions into the model by linking actions taken today to future costs and rewards.",
+      "audience": "Undergraduate engineering students.",
+      "outcomes": [
+        "Choose a state and use Markov chains to calculate transition probabilities, hitting times, and long-run behavior.",
+        "Use a Poisson process to predict how many arrivals occur in an interval and how long it takes for the next one to arrive.",
+        "Estimate queue lengths and waiting times, and compare the effects of pooling servers or limiting capacity.",
+        "Choose and evaluate inventory policies when demand is uncertain and replenishment takes time.",
+        "Use Bellman equations to choose an action for each state in a Markov decision process."
+      ],
+      "modules": [
+        {
+          "code": "PDF",
+          "title": "Fall 2026 lecture notes",
+          "description": "All seven chapters and six appendices, including proofs, worked calculations, and reference material.",
+          "link_label": "Open course notes (PDF)",
+          "link_url": "assets/teaching/IEDA3250/notes.pdf"
+        },
+        {
+          "code": "CH1",
+          "title": "Introduction",
+          "description": "Use a canteen queue to identify the system state, describe how it changes, and choose a measure of performance.",
+          "link_label": "Open Chapter 1",
+          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=5"
+        },
+        {
+          "code": "CH2",
+          "title": "Markov Chains",
+          "description": "Forecast transitions over several steps, find the time to reach a target, and calculate long-run state probabilities.",
+          "link_label": "Open Chapter 2",
+          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=42"
+        },
+        {
+          "code": "CH3",
+          "title": "Poisson Processes",
+          "description": "Calculate arrival counts and waiting times, then see what happens when arrival streams are combined or split.",
+          "link_label": "Open Chapter 3",
+          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=150"
+        },
+        {
+          "code": "CH4",
+          "title": "Continuous-Time Markov Chains",
+          "description": "Build a model from transition rates and use flow balance to analyze birth-and-death processes.",
+          "link_label": "Open Chapter 4",
+          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=236"
+        },
+        {
+          "code": "CH5",
+          "title": "Queueing",
+          "description": "Relate queue length to waiting time with Little’s law and compare systems with limited capacity, pooled servers, or variable service times.",
+          "link_label": "Open Chapter 5",
+          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=289"
+        },
+        {
+          "code": "CH6",
+          "title": "Stochastic Inventory Models",
+          "description": "Start with a single stocking decision, then examine how order costs and delivery lead times affect replenishment.",
+          "link_label": "Open Chapter 6",
+          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=375"
+        },
+        {
+          "code": "CH7",
+          "title": "Markov Decision Processes",
+          "description": "Use dynamic programming to choose actions over a finite horizon or maximize discounted rewards over an infinite horizon.",
+          "link_label": "Open Chapter 7",
+          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=445"
+        }
+      ]
     },
     {
       "slug": "ieda5270",
