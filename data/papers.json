@@ -176,7 +176,6 @@
       "status": "Forthcoming",
       "venue": "Winter Simulation Conference",
       "venue_display": "Winter Simulation Conference (WSC 2026)",
-      "venue_cv": "Winter Simulation Conference",
       "abstract": "We study fixed-precision ranking-and-selection in structured settings where the answer may be non-unique and where noisy estimates may temporarily admit no valid answer at all. This phenomenon arises naturally in problems such as multi-fidelity ranking-and-selection and identifying a Condorcet winner from pairwise comparisons. To address this, we propose a unified framework based on answer-wise acceptance sets, restricted generalized likelihood ratio stopping, and an answer–pitfall decomposition that yields a max-max-min characteristic value and a common sampling principle. We introduce ENDS, a general procedure that combines estimation, nomination, pitfall detection, and cost-aware information-directed selection. We instantiate ENDS for various problems by deriving explicit formulas. Extensive numerical experiments show that this unified recipe performs well across a broad range of pure-exploration problems and offers a practical framework and proof-of-concept algorithmic recipe.",
       "links": [
         { "label": "arXiv", "url": "https://arxiv.org/abs/2606.21889" }
@@ -256,7 +255,6 @@
       "corresponding": ["Wei You"],
       "venue": "Conference on Learning Theory",
       "venue_display": "Conference on Learning Theory (COLT 2023)",
-      "proceedings": "The Thirty Sixth Annual Conference on Learning Theory",
       "pages": "2850-2851",
       "abstract": "We consider the best-$k$-arm identification problem for multi-armed bandits, where the objective is to select the exact set of $k$ arms with the highest mean rewards by sequentially allocating measurement effort. We characterize the necessary and sufficient conditions for the optimal allocation using dual variables. Remarkably these optimality conditions lead to the extension of top-two algorithm design principle (Russo, 2020), initially proposed for best-arm identification. Furthermore, our optimality conditions induce a simple and effective selection rule dubbed information-directed selection (IDS) that selects one of the top-two candidates based on a measure of information gain. As a theoretical guarantee, we prove that integrated with IDS, top-two Thompson sampling is (asymptotically) optimal for Gaussian best-arm identification, solving a glaring open problem in the pure exploration literature (Russo, 2020). As a by-product, we show that for $k > 1$, top-two algorithms cannot achieve optimality even when the algorithm has access to the unknown optimal tuning parameter. Numerical experiments show the superior performance of the proposed top-two algorithms with IDS and considerable improvement compared with algorithms without adaptive selection.",
       "links": [

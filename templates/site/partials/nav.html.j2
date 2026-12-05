@@ -3,6 +3,15 @@
     <div class="container nav-wrap">
       <a class="brand" href="{{ home }}#home" aria-label="Go to home">{{ profile.name }}</a>
       <div class="nav-controls">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a class="nav-link" href="{{ home }}#home">Home</a>
+          <a class="nav-link" href="{{ home }}#research">Research</a>
+          <a class="nav-link" href="{{ home }}#talks">Talks</a>
+          <a class="nav-link{% if page_id == 'course' %} active{% endif %}" href="{{ home }}#teaching"{% if page_id == 'course' %} aria-current="page"{% endif %}>Teaching</a>
+          <a class="nav-link" href="{{ home }}#team">Team</a>
+          <a class="nav-link" href="{{ home }}#about">About</a>
+          <a class="nav-link{% if page_id == 'blog-post' %} active{% endif %}" href="{{ home }}#blog"{% if page_id == 'blog-post' %} aria-current="page"{% endif %}>Blog</a>
+        </nav>
         <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
           <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="4"></circle>
@@ -16,15 +25,6 @@
           <span></span>
           <span></span>
         </button>
-        <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a class="nav-link" href="{{ home }}#home">Home</a>
-          <a class="nav-link" href="{{ home }}#research">Research</a>
-          <a class="nav-link" href="{{ home }}#talks">Talks</a>
-          <a class="nav-link" href="{{ home }}#teaching">Teaching</a>
-          <a class="nav-link" href="{{ home }}#team">Team</a>
-          <a class="nav-link" href="{{ home }}#about">About</a>
-          <a class="nav-link" href="{{ home }}#blog">Blog</a>
-        </nav>
       </div>
     </div>
   </header>

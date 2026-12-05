@@ -1,101 +1,149 @@
 /* Shared, dependency-free enhancement; content works before this script runs. */
-(function () {
+(() => {
   'use strict';
 
-  var root = document.documentElement;
-  var config = {};
-  try { config = JSON.parse(document.getElementById('site-config').textContent); }
-  catch (error) { /* Optional enhancements remain disabled without configuration. */ }
+  const root = document.documentElement;
+  const config = JSON.parse(document.getElementById('site-config').textContent);
+
+  function targetFromHash(hash) {
+    if (!hash) return null;
+    try { return document.getElementById(decodeURIComponent(hash.slice(1))); }
+    catch { return null; }
+  }
+
+  function loadAsset(tag, attrs, afterLoad) {
+    return new Promise((resolve, reject) => {
+      const el = Object.assign(document.createElement(tag), attrs);
+      let done = false;
+      const finish = (err, value) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        if (err) {
+          el.remove();
+          reject(err);
+        } else {
+          resolve(value);
+        }
+      };
+      const timer = setTimeout(() => finish(new Error(`${tag} load timed out`)), 15000);
+      el.onerror = () => finish(new Error(`${tag} could not load`));
+      el.onload = () => {
+        if (!afterLoad) {
+          finish(null, el);
+          return;
+        }
+        Promise.resolve().then(() => afterLoad(el)).then(
+          value => finish(null, value),
+          err => finish(err),
+        );
+      };
+      document.head.appendChild(el);
+    });
+  }
 
   function setupTheme() {
-    var toggle = document.querySelector('.theme-toggle');
-    var query = window.matchMedia('(prefers-color-scheme: dark)');
-    var manual = false;
-    try { manual = localStorage.getItem('wy-theme-source') === 'manual'; } catch (error) { /* Storage is optional. */ }
-    function apply(theme) {
-      root.setAttribute('data-theme', theme);
-      if (toggle) toggle.setAttribute('aria-pressed', String(theme === 'dark'));
-      document.dispatchEvent(new CustomEvent('wy:themechange', { detail: { theme: theme } }));
-    }
-    if (toggle) {
-      toggle.hidden = false;
-      toggle.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
-      toggle.addEventListener('click', function () {
-        var theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        manual = true;
-        try {
-          localStorage.setItem('wy-theme', theme);
-          localStorage.setItem('wy-theme-source', 'manual');
-        } catch (error) { /* Keep the preference in memory for this page. */ }
-        apply(theme);
-      });
-    }
-    query.addEventListener('change', function (event) {
+    const toggle = document.querySelector('.theme-toggle');
+    const query = matchMedia('(prefers-color-scheme: dark)');
+    let manual = false;
+    try {
+      const stored = localStorage.getItem('wy-theme');
+      manual = stored === 'light' || stored === 'dark';
+    } catch {}
+
+    const apply = theme => {
+      root.dataset.theme = theme;
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      document.dispatchEvent(new CustomEvent('wy:themechange', { detail: { theme } }));
+    };
+
+    toggle.hidden = false;
+    toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    toggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      manual = true;
+      try { localStorage.setItem('wy-theme', theme); } catch {}
+      apply(theme);
+    });
+    query.addEventListener('change', event => {
       if (!manual) apply(event.matches ? 'dark' : 'light');
     });
   }
 
   function setupMenu() {
-    var toggle = document.querySelector('.menu-toggle');
-    var nav = document.getElementById('site-nav');
-    if (!toggle || !nav) return;
-    var media = window.matchMedia('(max-width: 760px)');
-    function setOpen(open, restoreFocus) {
+    const header = document.querySelector('.site-header');
+    const toggle = header.querySelector('.menu-toggle');
+    const nav = document.getElementById('site-nav');
+    const media = matchMedia('(max-width: 760px)');
+
+    const setOpen = (open, restoreFocus = false) => {
       nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       if (restoreFocus) toggle.focus();
-    }
-    toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
-    nav.addEventListener('click', function (event) {
+    };
+
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', event => {
       if (event.target.closest('a')) setOpen(false);
     });
-    document.addEventListener('keydown', function (event) {
+    document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && media.matches && nav.classList.contains('open')) {
         event.preventDefault();
         setOpen(false, true);
       }
     });
-    document.addEventListener('click', function (event) {
+    document.addEventListener('click', event => {
       if (nav.classList.contains('open') && !event.target.closest('.nav-controls')) setOpen(false);
     });
-    media.addEventListener('change', function () { setOpen(false); });
+    media.addEventListener('change', () => setOpen(false));
     toggle.hidden = false;
-    toggle.closest('.nav-controls').classList.add('nav-ready');
-    toggle.closest('.site-header').classList.add('header-ready');
+    header.classList.add('nav-ready');
   }
 
-  /* Shared by section navigation and the blog TOC. Absolute heading positions
-     also handle direct hash jumps and fast scrolling between distant sections. */
+  /* Shared by section navigation and the blog TOC. Handles direct hash jumps,
+     fast scrolling, and short final sections at the bottom of the page. */
   function trackSections(links) {
-    var pairs = Array.from(links).map(function (link) {
-      if (link.pathname !== location.pathname) return null;
-      var hash = link.hash;
-      var target;
-      try { target = hash && document.getElementById(decodeURIComponent(hash.slice(1))); }
-      catch (error) { return null; }
-      return target ? [target, link] : null;
-    }).filter(Boolean);
+    const pairs = [...links].reduce((acc, link) => {
+      if (link.pathname === location.pathname) {
+        const target = targetFromHash(link.hash);
+        if (target) acc.push([target, link]);
+      }
+      return acc;
+    }, []);
     if (!pairs.length) return;
-    var pending = false;
-    function update() {
+
+    const header = document.querySelector('.site-header');
+    let lastCurrent = null;
+    let pending = false;
+
+    const update = () => {
       pending = false;
-      var header = document.querySelector('.site-header');
-      var offset = (header ? header.getBoundingClientRect().height : 0) + 28;
-      var current = pairs[0][1];
-      pairs.forEach(function (pair) {
-        if (pair[0].getBoundingClientRect().top <= offset) current = pair[1];
-      });
-      pairs.forEach(function (pair) {
-        var active = pair[1] === current;
-        pair[1].classList.toggle('active', active);
-        if (active) pair[1].setAttribute('aria-current', 'location');
-        else pair[1].removeAttribute('aria-current');
-      });
-    }
-    function schedule() {
-      if (!pending) { pending = true; requestAnimationFrame(update); }
-    }
+      const atBottom = window.scrollY > 0
+        && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current = atBottom ? pairs.at(-1)[1] : pairs[0][1];
+      if (!atBottom) {
+        const offset = (header ? header.getBoundingClientRect().height : 0) + 28;
+        for (const [target, link] of pairs) {
+          if (target.getBoundingClientRect().top <= offset) current = link;
+        }
+      }
+      if (current === lastCurrent) return;
+      lastCurrent = current;
+      for (const [, link] of pairs) {
+        const active = link === current;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+
+    const schedule = () => {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(update);
+      }
+    };
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     document.addEventListener('wy:layoutchange', schedule);
@@ -104,28 +152,39 @@
 
   /* Focus only regions that actually overflow; preserve any MathJax semantics. */
   function setupScrollableRegions() {
-    var originals = new WeakMap();
-    var pending = false;
-    function update() {
+    const selector = '[data-scroll-label], div.arithmatex, mjx-container[display="true"]';
+    const attrs = ['tabindex', 'role', 'aria-label'];
+    const originals = new WeakMap();
+    let pending = false;
+
+    const update = () => {
       pending = false;
-      document.querySelectorAll('[data-scroll-label], div.arithmatex, mjx-container[display="true"]').forEach(function (element) {
-        var overflowing = element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1;
-        if (overflowing && !originals.has(element)) {
-          originals.set(element, ['tabindex', 'role', 'aria-label'].map(function (name) { return element.getAttribute(name); }));
-          element.tabIndex = 0;
-          if (!element.hasAttribute('role')) element.setAttribute('role', 'region');
-          if (!element.hasAttribute('aria-label')) element.setAttribute('aria-label', element.dataset.scrollLabel || 'Equation: scroll horizontally to explore');
-        } else if (!overflowing && originals.has(element)) {
-          var values = originals.get(element);
-          ['tabindex', 'role', 'aria-label'].forEach(function (name, index) {
-            if (values[index] === null) element.removeAttribute(name);
-            else element.setAttribute(name, values[index]);
+      for (const el of document.querySelectorAll(selector)) {
+        const overflowing = el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1;
+        if (overflowing && !originals.has(el)) {
+          originals.set(el, attrs.map(name => el.getAttribute(name)));
+          el.tabIndex = 0;
+          if (!el.hasAttribute('role')) el.setAttribute('role', 'region');
+          if (!el.hasAttribute('aria-label')) {
+            el.setAttribute('aria-label', el.dataset.scrollLabel || 'Equation: scroll horizontally to explore');
+          }
+        } else if (!overflowing && originals.has(el)) {
+          const saved = originals.get(el);
+          attrs.forEach((name, i) => {
+            if (saved[i] === null) el.removeAttribute(name);
+            else el.setAttribute(name, saved[i]);
           });
-          originals.delete(element);
+          originals.delete(el);
         }
-      });
-    }
-    function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+      }
+    };
+
+    const schedule = () => {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(update);
+      }
+    };
     window.addEventListener('resize', schedule);
     document.addEventListener('wy:layoutchange', schedule);
     document.fonts.addEventListener('loadingdone', schedule);
@@ -133,107 +192,82 @@
   }
 
   /* A single retryable loader and typesetting queue serve blogs and abstracts. */
-  var mathEngine = null;
-  var mathQueue = Promise.resolve();
-  function mathConfig() {
-    return {
+  let mathEngine = null;
+  let mathQueue = Promise.resolve();
+
+  function ensureMath() {
+    if (mathEngine) return mathEngine;
+    window.MathJax = {
       startup: { typeset: false },
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']],
         processEscapes: true,
-        macros: { bm: ['\\boldsymbol{#1}', 1] }
+        macros: { bm: ['\\boldsymbol{#1}', 1] },
       },
       chtml: { mtextInheritFont: true, merrorInheritFont: true },
-      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
     };
-  }
-  function ensureMath() {
-    if (mathEngine) return mathEngine;
-    var script;
-    mathEngine = new Promise(function (resolve, reject) {
-      if (!config.mathjax_url) { reject(new Error('MathJax URL is unavailable')); return; }
-      window.MathJax = mathConfig();
-      script = document.createElement('script');
-      script.src = config.mathjax_url;
-      script.async = true;
-      script.dataset.mathjaxLoader = '';
-      var completed = false;
-      function finish(error, engine) {
-        if (completed) return;
-        completed = true;
-        clearTimeout(timer);
-        if (error) reject(error);
-        else resolve(engine);
-      }
-      var timer = setTimeout(function () { finish(new Error('MathJax load timed out')); }, 15000);
-      script.onerror = function () { finish(new Error('MathJax could not load')); };
-      script.onload = function () {
-        if (completed) return;
-        var engine = window.MathJax;
-        var startup = engine && engine.startup;
-        if (!startup || !startup.promise) {
-          finish(new Error('MathJax did not initialize'));
-          return;
-        }
-        startup.promise.then(function () { finish(null, engine); }, function (error) { finish(error); });
-      };
-      document.head.appendChild(script);
-    }).catch(function (error) {
-      if (script) script.remove();
+    mathEngine = loadAsset('script', { src: config.mathjax_url, async: true }, () => {
+      const engine = window.MathJax;
+      if (!engine?.startup?.promise) throw new Error('MathJax did not initialize');
+      return engine.startup.promise.then(() => engine);
+    }).catch(err => {
       mathEngine = null;
-      throw error;
+      throw err;
     });
     return mathEngine;
   }
+
   function typesetMath(elements) {
-    mathQueue = mathQueue.catch(function () {}).then(ensureMath).then(function (math) {
-      var connected = elements.filter(function (element) { return element.isConnected; });
-      if (!connected.length) return;
-      return math.typesetPromise(connected).then(function () {
-        connected.forEach(function (element) {
-          var status = element.querySelector('.math-load-status');
-          if (status) status.remove();
-        });
+    mathQueue = mathQueue.catch(() => {}).then(ensureMath).then(math => {
+      if (!elements.length) return;
+      return math.typesetPromise(elements).then(() => {
+        for (const el of elements) {
+          el.dataset.mathTypeset = '1';
+          el.querySelector('.math-load-status')?.remove();
+        }
         document.dispatchEvent(new Event('wy:layoutchange'));
       });
     });
     return mathQueue;
   }
+
   function showMathRetry(container, elements) {
     if (container.querySelector('.math-load-status')) return;
-    var status = document.createElement('div');
+    const status = document.createElement('div');
     status.className = 'math-load-status tex2jax_ignore';
     status.setAttribute('role', 'status');
-    status.appendChild(document.createTextNode('Equations could not load.'));
-    var button = document.createElement('button');
+    status.append('Equations could not load.');
+
+    const button = document.createElement('button');
     button.type = 'button';
     button.textContent = 'Retry equations';
-    button.addEventListener('click', function () {
+    button.addEventListener('click', () => {
       button.disabled = true;
       button.textContent = 'Loading equations…';
-      typesetMath(elements).catch(function () {
+      typesetMath(elements).catch(() => {
         button.disabled = false;
         button.textContent = 'Retry equations';
       });
     });
-    status.appendChild(button);
+    status.append(button);
     container.prepend(status);
   }
 
   function setupAnalytics() {
-    if (!config.ga_id || !config.production_hostname || location.protocol !== 'https:' || location.hostname !== config.production_hostname) return;
+    if (!config.ga_id || location.protocol !== 'https:' || location.hostname !== config.production_hostname) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', config.ga_id);
-    var script = document.createElement('script');
+    const script = document.createElement('script');
     script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(config.ga_id);
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(config.ga_id)}`;
     document.head.appendChild(script);
   }
 
-  window.WY = { config: config, typesetMath: typesetMath, showMathRetry: showMathRetry, trackSections: trackSections };
+  window.WY = { config, loadAsset, targetFromHash, typesetMath, showMathRetry, trackSections };
   setupTheme();
   setupMenu();
   setupScrollableRegions();

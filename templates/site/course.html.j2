@@ -6,7 +6,7 @@
         <p><a class="chip" href="../index.html#teaching">&larr; All courses</a></p>
         <header class="section-header">
           <h1>{{ course.title }}</h1>
-          <p class="muted">{{ course.period }}</p>
+          <p class="muted">{{ course.code }} &middot; {{ course.period }}</p>
         </header>
 
         <div class="split-grid">
@@ -46,18 +46,17 @@
         <div class="course-grid">
           {% for module in course.modules %}
           <article class="course-card">
+            {% if module.code %}
             <div class="course-meta">
-              <span class="badge badge--published">{{ module.code }}</span>
+              <span class="badge badge--code">{{ module.code }}</span>
             </div>
+            {% endif %}
             <h3>{{ module.title }}</h3>
             <p>{{ module.description }}</p>
             {% if module.link_url %}
-            {% set external = module.link_url.startswith('http') %}
-            <a class="chip" href="{{ module.link_url if external else root ~ module.link_url }}"{{ link_attrs(module.link_url) }}>{{ module.link_label or 'Open resource' }}</a>
+            <a class="chip" href="{{ resolve_url(module.link_url, root) }}"{{ link_attrs(module.link_url) }}>{{ module.link_label or 'Open resource' }}</a>
             {% endif %}
           </article>
-          {% else %}
-          <p class="muted">No modules published yet. Materials will be added here when available.</p>
           {% endfor %}
         </div>
       </div>

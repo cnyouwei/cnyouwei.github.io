@@ -1,13 +1,11 @@
 {
   "name": "Wei You",
   "name_cn": "尤为",
-  "tagline": "Operations Research · Applied Probability",
   "position": [
     "Assistant Professor",
     "Department of Industrial Engineering and Decision Analytics",
     "The Hong Kong University of Science and Technology"
   ],
-  "email": "weiyou@ust.hk",
   "avatar": {
     "src": "assets/avatar.webp",
     "share_src": "assets/avatar-share.jpg",

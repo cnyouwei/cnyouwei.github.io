@@ -421,11 +421,19 @@ class BrowserSmoke(unittest.TestCase):
         self.assertEqual(papers.evaluate_all("nodes => nodes.map(node => node.id)"), [target_id])
         page.locator("#paperSearch").fill("no-paper-will-match-this-query")
         self.assertEqual(papers.count(), 0)
-        page.locator("#paperSearch").fill("")
-        page.locator("#topicFilter").select_option("all")
-        page.locator("#typeFilter").select_option("all")
-        page.locator("#sortOrder").select_option(options[0])
+        clear = page.locator("#clearFilters")
+        self.assertTrue(clear.is_visible())
+        clear.click()
+        self.assertFalse(clear.is_visible())
         self.assertEqual(papers.evaluate_all("nodes => nodes.map(node => node.id)"), original_ids)
+
+    def test_scrollspy_highlights_final_section_at_page_bottom(self):
+        page = self.page(width=1280)
+        self.goto(page, "index.html")
+        page.evaluate("window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })")
+        page.wait_for_function(
+            "() => document.querySelector('.site-nav .nav-link.active')?.getAttribute('href') === '#blog'"
+        )
 
     def test_two_hundred_percent_css_zoom(self):
         # CSS zoom emulates enlargement; it does not drive browser-UI zoom or

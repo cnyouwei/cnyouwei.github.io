@@ -1,5 +1,4 @@
 """Working papers follow recorded public update dates, not publication years."""
-import copy
 import unittest
 from builder import data, site
 from builder.validation import DataError

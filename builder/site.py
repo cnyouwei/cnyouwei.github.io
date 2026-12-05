@@ -20,25 +20,31 @@ from .config import (
     CONTENT_SECURITY_POLICY,
     CV_PDF,
     DIST_DIR,
-    STATIC_DIR,
+    IGNORED_STATIC_NAMES,
     PAPER_TYPES,
     RUNTIME_URLS,
     SITE_TEMPLATES_DIR,
+    STATIC_DIR,
     VENUE_TIER_LABELS,
     ga_id,
     paper_citation,
     venue_metadata,
-    venue_tier as classify_venue_tier,
 )
 from .data import SiteData
 from .render import author_list, site_env
-from .validation import DataError, local_target, slug_value
+from .validation import DataError, local_target
 
 
 def _prepare_paper(paper: dict[str, Any], highlight: list[str]) -> dict[str, Any]:
     venue_name = paper.get("venue")
     venue = venue_metadata(venue_name) if venue_name else None
-    venue_tier = classify_venue_tier(venue_name) if venue_name else None
+    venue_tier = venue.tier if venue else None
+    if paper["type"] == "working":
+        selected_venue = paper.get("status", "")
+    elif venue_name:
+        selected_venue = f"{venue_name}, {paper['status']}" if paper.get("status") else venue_name
+    else:
+        selected_venue = ""
     search_blob = " ".join(
         [
             paper["title"],
@@ -55,6 +61,7 @@ def _prepare_paper(paper: dict[str, Any], highlight: list[str]) -> dict[str, Any
         **paper,
         "authors_html": author_list(paper["authors"], highlight),
         "citation": paper_citation(paper),
+        "selected_venue": selected_venue,
         "search_blob": search_blob,
         "topic": paper.get("topic", "Other"),
         "venue_abbrev": venue.abbreviation if venue else None,
@@ -124,7 +131,7 @@ def static_asset_versions(source: Path) -> dict[str, str]:
     return {
         path.relative_to(source).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()[:12]
         for path in source.rglob("*")
-        if path.is_file() and path.name != ".DS_Store" and "__pycache__" not in path.parts
+        if path.is_file() and not any(name in path.parts for name in IGNORED_STATIC_NAMES)
     }
 
 
@@ -151,7 +158,6 @@ def page_registry(data: SiteData) -> list[Page]:
         scripts=("pages/research.js",),
     )]
     for post in data.posts:
-        slug_value(post["slug"], "blog slug")
         pages.append(Page(
             path=f"blogs/{post['slug']}.html", template="blog_post.html.j2",
             title=f"{post['title']} | {profile['title']}", description=post["summary"],
@@ -159,7 +165,6 @@ def page_registry(data: SiteData) -> list[Page]:
             scripts=("pages/blog_post.js",), values={"post": post},
         ))
     for course in data.teaching["courses"]:
-        slug_value(course["slug"], "course slug")
         if course["published"]:
             pages.append(Page(
                 path=f"teaching/{course['slug']}.html", template="course.html.j2",
@@ -178,11 +183,12 @@ def page_registry(data: SiteData) -> list[Page]:
 
 
 def _copy_tree(src: Path, dst: Path) -> None:
+    resolved_src = src.resolve()
     for candidate in src.rglob("*"):
-        if candidate.is_symlink() and not candidate.resolve().is_relative_to(src.resolve()):
+        if candidate.is_symlink() and not candidate.resolve().is_relative_to(resolved_src):
             raise DataError(f"static symlink escapes source directory: {candidate}")
     shutil.copytree(
-        src, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store", "__pycache__")
+        src, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns(*IGNORED_STATIC_NAMES)
     )
 
 

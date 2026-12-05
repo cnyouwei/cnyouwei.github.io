@@ -14,16 +14,28 @@
 .post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 220px; column-gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
 .post-header { grid-column: 1; grid-row: 1; min-width: 0; max-width: 70ch; }
 .post-header h1 { font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1.2; }
-.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.8rem; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.85rem; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.82rem; }
+.post-meta .blog-tags { padding-left: 0.85rem; border-left: 1px solid var(--line); }
 .post-summary { margin-bottom: 2rem; color: var(--text-muted); font-size: 1.04rem; }
 .post-body { grid-column: 1; grid-row: 2; min-width: 0; width: 100%; max-width: 70ch; overflow-wrap: anywhere; }
-.post-toc { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--header-height) + 24px); max-height: calc(100dvh - var(--header-height) - 48px); overflow-y: auto; min-width: 0; padding-left: 1rem; border-left: 1px solid var(--line); font-size: 0.875rem; }
+
+.post-toc {
+  grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--header-height) + 24px);
+  max-height: calc(100dvh - var(--header-height) - 48px); overflow-y: auto;
+  min-width: 0; padding-left: 1rem; border-left: 1px solid var(--line); font-size: 0.85rem;
+}
 .post-toc summary { padding-block: 0.25rem; color: var(--text); cursor: pointer; font-weight: 600; }
-.post-toc ul { list-style: none; margin: 0.8rem 0 0; padding: 0; }
-.post-toc__item a { display: block; padding: 0.3rem 0.4rem; color: var(--text-muted); line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
-.post-toc__item a:hover, .post-toc__item a.active { color: var(--primary); text-decoration: underline; }
-.post-toc__item a.active { background: var(--primary-soft); }
-.post-toc__item--sub a { padding-left: 1rem; font-size: 0.8125rem; }
+.post-toc ul { list-style: none; margin: 0.7rem 0 0; padding: 0; }
+.post-toc__item a {
+  display: block; padding: 0.3rem 0.55rem;
+  border-left: 2px solid transparent; border-radius: 0 4px 4px 0;
+  color: var(--text-muted); line-height: 1.45; text-decoration: none; overflow-wrap: anywhere;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.post-toc__item a:hover { color: var(--primary); }
+.post-toc__item a.active { color: var(--primary); font-weight: 500; background: var(--primary-soft); border-left-color: var(--primary); }
+.post-toc__item--sub a { padding-left: 1.1rem; font-size: 0.8rem; }
+
 .post-body h2, .post-body h3, .post-body h4 { scroll-margin-top: calc(var(--header-height) + 20px); }
 .post-body h2 { font-size: 1.6rem; margin-top: 2.2em; }
 .post-body h3 { font-size: 1.22rem; margin-top: 1.8em; }
@@ -35,27 +47,38 @@
 .post-body table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
 .post-body th, .post-body td { border: 1px solid var(--line); padding: 0.55em 0.75em; text-align: left; }
 .post-body th { background: var(--surface-soft); }
-.post-body code { font-family: var(--font-mono); font-size: 0.88em; padding: 0.1em 0.2em; border-radius: 3px; background: var(--surface-soft); overflow-wrap: anywhere; }
-.post-body pre { position: relative; max-width: 100%; overflow-x: auto; margin: 1.5em 0; padding: 2.7rem 1rem 1rem; border-radius: 5px; background: var(--code-bg); color: var(--code-text); line-height: 1.65; }
+.post-body code { font-family: var(--font-mono); font-size: 0.88em; padding: 0.1em 0.25em; border-radius: 3px; background: var(--surface-soft); overflow-wrap: anywhere; }
+.post-body pre { position: relative; max-width: 100%; overflow-x: auto; margin: 1.5em 0; padding: 2.6rem 1rem 1rem; border-radius: 6px; background: var(--code-bg); color: var(--code-text); line-height: 1.65; }
 .post-body pre code { padding: 0; background: transparent; color: inherit; font-size: 0.8rem; white-space: pre; overflow-wrap: normal; }
 .post-body pre code.hljs { padding: 0; background: transparent; }
-.copy-button { position: absolute; top: 0.5rem; right: 0.6rem; min-height: 30px; border: 1px solid #6b778c; border-radius: 4px; padding: 0.2rem 0.6rem; background: #25334b; color: #fff; font-size: 0.875rem; }
-.copy-button:hover { background: #344765; }
+
+.copy-button {
+  position: absolute; top: 0.5rem; right: 0.6rem; min-height: 28px;
+  border: 1px solid #4c5a73; border-radius: 4px; padding: 0.15rem 0.6rem;
+  background: #223047; color: #e5e9f0; font-size: 0.8rem; font-weight: 500;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.copy-button:hover { background: #314361; border-color: #7184a5; }
 .copy-button:focus-visible { outline-color: #fff; }
-.latex-example { margin: 1.5rem 0; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; }
-.latex-example__source { min-width: 0; background: var(--code-bg); }
-.latex-example__label, .latex-example__output figcaption { margin: 0; padding: 0.65rem 0.9rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.latex-example__source .latex-example__label { color: #d3dce8; border-bottom: 1px solid #3f4c62; }
-.post-body .latex-example__source pre { margin: 0; border-radius: 0; }
+
+.latex-example { margin: 1.5rem 0; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; }
+.latex-example__source { position: relative; min-width: 0; background: var(--code-bg); }
+.latex-example__label, .latex-example__output figcaption { margin: 0; padding: 0.6rem 0.9rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.latex-example__source .latex-example__label { padding-right: 5rem; color: #d3dce8; border-bottom: 1px solid #2e3b52; }
+.latex-example__source > .copy-button { top: 0.34rem; right: 0.55rem; }
+.post-body .latex-example__source pre { margin: 0; padding: 0.95rem 1rem; border-radius: 0; }
 .latex-example__output { min-width: 0; margin: 0; padding: 0 0.8rem 0.8rem; color: #202a35; background: #fff; border-top: 1px solid var(--line); }
 .latex-example__output figcaption { padding-left: 0; color: #56616d; }
 .latex-example__output img { width: auto; max-width: 100%; height: auto; margin-inline: auto; }
+
 .post-body pre.mermaid { padding: 1rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); text-align: center; }
 .post-body pre.mermaid svg { display: block; min-width: 40rem; max-width: 100%; height: auto; margin-inline: auto; }
+
 /* Math is allowed to scroll inside its own line instead of widening the page. */
 .post-body .arithmatex { max-width: 100%; }
 div.arithmatex { overflow-x: auto; overflow-y: hidden; padding-block: 0.15rem; }
-span.arithmatex { display: inline-block; max-width: 100%; vertical-align: middle; overflow-x: auto; overflow-y: hidden; }
+span.arithmatex { display: inline-block; max-width: 100%; vertical-align: baseline; overflow-x: auto; overflow-y: hidden; }
+
 /* Diagram node palettes: a post assigns them with `class nodeA,nodeB tone1;`.
    Mermaid's own classDef cannot read CSS variables, hence !important. */
 .post-body pre.mermaid .node.tone1 { --node-fill: #e0f2fe; --node-stroke: #0369a1; --node-text: #0c4a6e; }
@@ -80,7 +103,7 @@ span.arithmatex { display: inline-block; max-width: 100%; vertical-align: middle
 @media (max-width: 880px) {
   .post-layout { display: flex; flex-direction: column; }
   .post-header, .post-body { width: 100%; max-width: 70ch; margin-inline: auto; }
-  .post-toc { position: static; width: 100%; max-width: 70ch; max-height: none; margin: 0 auto 2rem; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 4px; }
+  .post-toc { position: static; width: 100%; max-width: 70ch; max-height: none; margin: 0 auto 2rem; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; }
   .post-toc[open] nav { max-height: 50dvh; overflow-y: auto; }
 }
 

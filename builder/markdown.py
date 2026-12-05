@@ -3,20 +3,20 @@
 from __future__ import annotations
 
 import datetime as dt
+import html
 from html.parser import HTMLParser
 import re
 from pathlib import Path
 from typing import Any
 
-from .validation import DataError, slug_value, text_value, validate_authored_html
+import markdown as markdown_lib
 
-try:
-    import markdown as markdown_lib
-    import pymdownx.superfences as superfences
-except ImportError as exc:  # pragma: no cover - required dependency
-    raise RuntimeError(
-        "Missing markdown dependencies. Install with: python3 -m pip install -r requirements.txt"
-    ) from exc
+from .validation import DataError, iso_date_value, slug_value, text_value, validate_authored_html
+
+
+def _mermaid_fence(source, _language, css_class, _options, _md, **_kwargs) -> str:
+    return f'<pre class="{css_class}">{html.escape(source, quote=False)}</pre>'
+
 
 EXTENSIONS = ["tables", "toc", "pymdownx.tasklist", "pymdownx.highlight", "pymdownx.superfences", "pymdownx.arithmatex"]
 EXTENSION_CONFIGS: dict[str, dict[str, Any]] = {
@@ -26,9 +26,9 @@ EXTENSION_CONFIGS: dict[str, dict[str, Any]] = {
     "pymdownx.highlight": {"use_pygments": False},
     "pymdownx.arithmatex": {"generic": True},
     "pymdownx.superfences": {
-        # Keep Mermaid fences as dedicated blocks consumed by the blog runtime.
+        # Keep Mermaid fences as plain <pre class="mermaid"> blocks for the blog runtime.
         "custom_fences": [
-            {"name": "mermaid", "class": "mermaid", "format": superfences.fence_code_format}
+            {"name": "mermaid", "class": "mermaid", "format": _mermaid_fence}
         ]
     },
 }
@@ -161,28 +161,11 @@ def to_html(markdown_source: str) -> tuple[str, list[dict[str, Any]]]:
     md = markdown_lib.Markdown(
         extensions=EXTENSIONS, extension_configs=EXTENSION_CONFIGS, output_format="html5"
     )
-    body = md.convert(markdown_source)
-    # Keep diagram source in a plain pre; the runtime passes its text to Mermaid.
-    body = re.sub(
-        r'<pre class="mermaid"><code>(.+?)</code></pre>',
-        lambda m: f'<pre class="mermaid">{m.group(1)}</pre>',
-        body,
-        flags=re.DOTALL,
-    )
-    body = _label_wide_content(body)
+    body = _label_wide_content(md.convert(markdown_source))
     toc: list[dict[str, Any]] = []
     _flatten_toc(md.toc_tokens, toc)
     validate_authored_html(body)
     return body, toc
-
-
-def _normalize_date(value: str) -> str:
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
-        raise DataError("blog date: supply YYYY-MM-DD in front matter")
-    try:
-        return dt.date.fromisoformat(value).isoformat()
-    except ValueError as exc:
-        raise DataError(f"blog date: invalid calendar date '{value}'") from exc
 
 
 def format_date(date_string: str) -> str:
@@ -197,7 +180,7 @@ def load_post(source: Path) -> dict[str, Any]:
         meta, body = parse_front_matter(raw)
         slug = slug_value(meta.get("slug", source.stem), "blog slug")
         title = text_value(meta.get("title"), "blog title")
-        date = _normalize_date(text_value(meta.get("date"), "blog date"))
+        date = iso_date_value(meta.get("date"), "blog date")
         summary = text_value(meta.get("summary"), "blog summary")
         body_html, toc = to_html(body)
     except DataError as exc:
@@ -209,7 +192,6 @@ def load_post(source: Path) -> dict[str, Any]:
         "date_label": format_date(date),
         "summary": summary,
         "tags": parse_tags(meta.get("tags", "")),
-        "eyebrow": meta.get("eyebrow", "").strip() or "Research Notes",
         "body_html": body_html,
         "toc": toc,
     }

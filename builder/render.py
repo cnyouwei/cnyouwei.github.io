@@ -13,6 +13,14 @@ from .validation import url_value
 _INLINE_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 
 
+def resolve_url(url: str, root: str = "") -> str:
+    """Prefix root-relative site paths while leaving external, mailto, or absolute URLs intact."""
+    parsed = url_value(url, "link URL")
+    if parsed.scheme or url.startswith(("/", "#")):
+        return url
+    return f"{root}{url}"
+
+
 def link_attrs(url: str) -> Markup:
     """Validate a URL and open web links and local PDFs in a safe new tab."""
     parsed = url_value(url, "link URL")
@@ -66,5 +74,6 @@ def site_env() -> Environment:
         lstrip_blocks=True,
     )
     env.globals["link_attrs"] = link_attrs
+    env.globals["resolve_url"] = resolve_url
     env.filters["md_links"] = md_links
     return env

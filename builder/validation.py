@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from datetime import date
 from html.parser import HTMLParser
+from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
+
+GA_ID_PATTERN = r"G-[A-Z0-9]+"
+_ISO_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
 _AUTHORED_HTML_TAGS = frozenset({
@@ -44,6 +48,34 @@ def slug_value(value, where: str) -> str:
     value = text_value(value, where)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", value):
         raise DataError(f"{where}: use letters, digits, hyphens, and underscores only")
+    return value
+
+
+def bool_value(value, where: str) -> bool:
+    if type(value) is not bool:
+        raise DataError(f"{where}: expected true or false")
+    return value
+
+
+def year_value(value, where: str) -> int:
+    if type(value) is not int or not 1000 <= value <= 9999:
+        raise DataError(f"{where}: expected a four-digit integer year")
+    return value
+
+
+def iso_date_value(value, where: str) -> str:
+    value = text_value(value, where)
+    if not _ISO_DATE_RE.fullmatch(value):
+        raise DataError(f"{where}: expected a YYYY-MM-DD date")
+    try:
+        return date.fromisoformat(value).isoformat()
+    except ValueError as exc:
+        raise DataError(f"{where}: invalid calendar date '{value}'") from exc
+
+
+def ga_id_value(value, where: str) -> str:
+    if not isinstance(value, str) or (value and not re.fullmatch(GA_ID_PATTERN, value)):
+        raise DataError(f"{where}: expected an empty string or G- measurement ID")
     return value
 
 
@@ -98,7 +130,7 @@ def validate_authored_html(source: str) -> None:
                     continue  # Alignment emitted by Markdown's tables extension.
                 if name.startswith("on") or name in {"srcdoc", "style", "srcset"}:
                     raise DataError(f"blog HTML: '{name}' attributes are not allowed")
-                if name in {"href", "src", "poster", "xlink:href"}:
+                if name in {"href", "src"}:
                     url_value(value, f"blog HTML {tag}.{name}")
     parser = AuthoredHTML(convert_charrefs=True)
     parser.feed(source)

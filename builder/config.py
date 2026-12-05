@@ -4,11 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import os
-import re
 from pathlib import Path
 from typing import Any
 
-from .validation import DataError
+from .validation import ga_id_value
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -27,16 +26,15 @@ DIST_DIR = ROOT / "dist"  # the deployable website artifact
 # committed PDF is copied into dist/ as a static file.
 CV_PDF = ROOT / "CV.pdf"
 
+# Files/directories skipped when copying static trees or hashing assets.
+IGNORED_STATIC_NAMES = (".DS_Store", "__pycache__")
+
 # Analytics: override with WY_GA_MEASUREMENT_ID, fall back to profile.json site.ga_id
 GA_MEASUREMENT_ID_ENV = "WY_GA_MEASUREMENT_ID"
-GA_ID_PATTERN = r"G-[A-Z0-9]+"
 
 
 def ga_id(default: str) -> str:
-    value = os.environ.get(GA_MEASUREMENT_ID_ENV, default).strip()
-    if value and not re.fullmatch(GA_ID_PATTERN, value):
-        raise DataError(f"{GA_MEASUREMENT_ID_ENV}: expected an empty string or G- measurement ID")
-    return value
+    return ga_id_value(os.environ.get(GA_MEASUREMENT_ID_ENV, default).strip(), GA_MEASUREMENT_ID_ENV)
 
 
 # Keep these previously published PDF URLs available for external citations.
@@ -107,6 +105,10 @@ class VenueMetadata:
     abbreviation: str
     memberships: frozenset[str] = frozenset()
 
+    @property
+    def tier(self) -> str:
+        return venue_tier_from_memberships(self.memberships)
+
 
 # Papers store only the canonical full venue name. Badge abbreviations and
 # ranking tiers are inferred here so authors never duplicate them in the data.
@@ -155,4 +157,4 @@ def venue_metadata(venue_name: str) -> VenueMetadata:
 
 
 def venue_tier(venue_name: str) -> str:
-    return venue_tier_from_memberships(venue_metadata(venue_name).memberships)
+    return venue_metadata(venue_name).tier

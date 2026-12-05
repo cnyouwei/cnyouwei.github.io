@@ -6,18 +6,27 @@ a JSON file never ships as a silently broken page.
 
 from __future__ import annotations
 
-from datetime import date
-import json
-import re
 from dataclasses import dataclass, field
+import json
 from typing import Any
 
 from . import markdown as md
-from .validation import DataError, list_value, local_target, object_value, slug_value, text_value, url_value
+from .validation import (
+    DataError,
+    bool_value,
+    ga_id_value,
+    iso_date_value,
+    list_value,
+    local_target,
+    object_value,
+    slug_value,
+    text_value,
+    url_value,
+    year_value,
+)
 from .config import (
     BLOG_SOURCE_DIR,
     DATA_DIR,
-    GA_ID_PATTERN,
     PAPER_TYPES,
     ROOT,
     venue_metadata,
@@ -83,22 +92,17 @@ def _validate_papers(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], lis
         ptype = _require(paper, "type", where)
         if ptype not in PAPER_TYPES:
             raise DataError(f"{where}: type '{ptype}' not in {PAPER_TYPES}")
-        year = _require(paper, "year", where)
-        if type(year) is not int or not 1000 <= year <= 9999:
-            raise DataError(f"{where}: year must be an integer")
+        year_value(_require(paper, "year", where), f"{where} year")
         if "updated" in paper:
-            try:
-                date.fromisoformat(paper["updated"])
-            except (TypeError, ValueError) as exc:
-                raise DataError(f"{where}: updated must be an ISO date") from exc
+            iso_date_value(paper["updated"], f"{where} updated")
         authors = _require(paper, "authors", where)
         _strings(authors, f"{where} authors")
         for key in ("topic", "volume", "number", "pages", "abstract", "note", "status"):
             if key in paper:
                 text_value(paper[key], f"{where} {key}", empty=key in ("abstract", "note"))
         for key in ("selected", "alphabetical"):
-            if key in paper and type(paper[key]) is not bool:
-                raise DataError(f"{where}: {key} must be true or false")
+            if key in paper:
+                bool_value(paper[key], f"{where} {key}")
 
         if "venue_abbrev" in paper:
             raise DataError(
@@ -106,19 +110,15 @@ def _validate_papers(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], lis
             )
         venue = paper.get("venue")
         if venue is not None:
-            if not isinstance(venue, str) or not venue.strip():
-                raise DataError(f"{where}: venue must be a non-empty string or null")
+            text_value(venue, f"{where} venue")
             try:
                 venue_metadata(venue)
             except ValueError as exc:
                 raise DataError(f"{where}: {exc}") from exc
 
         venue_display = paper.get("venue_display")
-        if venue_display is not None and (
-            not isinstance(venue_display, str) or not venue_display.strip()
-        ):
-            raise DataError(f"{where}: venue_display must be a non-empty string")
         if venue_display is not None:
+            text_value(venue_display, f"{where} venue_display")
             if venue is None:
                 raise DataError(f"{where}: venue_display requires a canonical venue")
             if venue.casefold() not in venue_display.casefold():
@@ -127,8 +127,6 @@ def _validate_papers(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], lis
                 )
         if ptype == "working":
             status = _require(paper, "status", where)
-            if not isinstance(status, str) or not status.strip():
-                raise DataError(f"{where}: status must be a non-empty string")
             if venue is not None and not status.casefold().endswith(venue.casefold()):
                 raise DataError(
                     f"{where}: working-paper status must end with its canonical "
@@ -148,7 +146,7 @@ def _validate_papers(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], lis
 
 
 def _validate_profile(profile: dict[str, Any]) -> dict[str, Any]:
-    for key in ("name", "email", "tagline", "research_focus"):
+    for key in ("name", "research_focus"):
         text_value(_require(profile, key, "profile.json"), f"profile.json {key}")
     for key in ("position", "bio", "research_interest_tags"):
         _strings(_require(profile, key, "profile.json"), f"profile.json {key}")
@@ -159,16 +157,13 @@ def _validate_profile(profile: dict[str, Any]) -> dict[str, Any]:
     if base.scheme != "https" or base.path not in ("", "/") or base.query or base.fragment:
         raise DataError("profile.json site.base_url: expected an HTTPS origin without a path, query, or fragment")
     site["base_url"] = site["base_url"].rstrip("/")
-    ga = site.get("ga_id", "")
-    if not isinstance(ga, str) or (ga and not re.fullmatch(GA_ID_PATTERN, ga)):
-        raise DataError("profile.json site.ga_id: expected an empty string or G- measurement ID")
-    site["ga_id"] = ga
+    site["ga_id"] = ga_id_value(site.get("ga_id", ""), "profile.json site.ga_id")
     for link in list_value(_require(profile, "links", "profile.json"), "profile.json links"):
         for key in ("label", "icon"):
             text_value(_require(link, key, "profile.json link"), f"profile.json link {key}")
         _check_local_url(_require(link, "url", "profile.json link"), "profile.json link")
-        if "icon_only" in link and type(link["icon_only"]) is not bool:
-            raise DataError("profile.json link icon_only: expected true or false")
+        if "icon_only" in link:
+            bool_value(link["icon_only"], "profile.json link icon_only")
     _optional_strings(profile, ("name_cn",), "profile.json")
     avatar = object_value(_require(profile, "avatar", "profile.json"), "profile.json avatar")
     _check_local_url(_require(avatar, "src", "profile.json avatar"), "profile.json avatar")
@@ -200,8 +195,7 @@ def _validate_teaching(payload: dict[str, Any]) -> dict[str, Any]:
         seen.add(slug)
         for key in ("code", "title", "period", "institution", "summary"):
             text_value(_require(course, key, where), f"{where} {key}")
-        if not isinstance(course.get("published"), bool):
-            raise DataError(f"{where}: 'published' must be true or false")
+        bool_value(course.get("published"), f"{where} published")
         if course["published"]:
             text_value(_require(course, "overview", where), f"{where} overview")
             _strings(course.get("outcomes", []), f"{where} outcomes")
@@ -224,14 +218,16 @@ def _validate_talks(payload: dict[str, Any]) -> dict[str, Any]:
         venues = list_value(_require(talk, "venues", f"talks.json[{talk.get('title', '?')}]"), "talks.json venues")
         for venue in venues:
             text_value(_require(venue, "venue", f"talks.json[{talk['title']}]"), "talks.json venue")
-            if "by_coauthor" in venue and type(venue["by_coauthor"]) is not bool:
-                raise DataError("talks.json by_coauthor: expected true or false")
+            if "by_coauthor" in venue:
+                bool_value(venue["by_coauthor"], "talks.json by_coauthor")
     for talk in list_value(_require(payload, "invited_talks", "talks.json"), "talks.json invited_talks"):
         text_value(_require(talk, "host", "talks.json invited_talks"), "talks.json host")
         _optional_strings(talk, ("title",), "talks.json invited_talks")
         years = list_value(_require(talk, "years", f"talks.json invited[{talk.get('host', '?')}]"), "talks.json years")
-        if not years or any(type(year) is not int or not 1000 <= year <= 9999 for year in years):
+        if not years:
             raise DataError("talks.json years: expected calendar years as integers")
+        for year in years:
+            year_value(year, "talks.json years")
     return payload
 
 

@@ -147,7 +147,6 @@ the visible review status and venue pill cannot diverge.
 ---
 title: My New Note
 date: 2026-02-10
-eyebrow: Research Notes
 summary: One-sentence summary shown on the homepage.
 tags: [queueing, teaching]
 ---
@@ -253,7 +252,7 @@ equations; no separate KaTeX stylesheet is loaded. The native mode follows
 - Table scroll wrappers and code labels are generated during the Markdown build;
   the browser adds keyboard focus only when a region actually overflows. Diagram
   palettes use `tone1`–`tone5`, `neutral`, and `accent` classes in `blog.css`.
-- Theme preference is stored in `wy-theme` and `wy-theme-source`; without a
+- Theme preference is stored in `wy-theme` (`light` or `dark`); without a
   saved manual choice, the site follows the system theme.
 
 ### Working-paper ordering

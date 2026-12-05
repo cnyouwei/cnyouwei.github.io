@@ -1,7 +1,6 @@
 ---
 title: A Practical LaTeX Style Guide for Technical Writing
 date: 2026-02-09
-eyebrow: Writing
 summary: A tutorial for creating clear, consistent, and maintainable technical documents in LaTeX.
 tags: [latex, writing, typesetting]
 ---
@@ -107,7 +106,7 @@ For every real number $x$,
 </div>
 <figure class="latex-example__output">
 <figcaption>Compiled result</figcaption>
-<img src="../assets/blog/latex-style-guide/article-template.png" width="1365" height="820" loading="lazy" decoding="async" alt="Compiled article with a title, abstract, numbered sections, an equation, a theorem, and a proof.">
+<img src="../assets/blog/latex-style-guide/article-template.webp" width="1365" height="820" loading="lazy" decoding="async" alt="Compiled article with a title, abstract, numbered sections, an equation, a theorem, and a proof.">
 </figure>
 </div>
 
@@ -160,7 +159,7 @@ The definition also fixes the notation used in the remainder of the paper.
 </div>
 <figure class="latex-example__output">
 <figcaption>Compiled result</figcaption>
-<img src="../assets/blog/latex-style-guide/readable-source.png" width="1365" height="388" loading="lazy" decoding="async" alt="Compiled method section with two sentences, a numbered definition, and an energy equation.">
+<img src="../assets/blog/latex-style-guide/readable-source.webp" width="1365" height="388" loading="lazy" decoding="async" alt="Compiled method section with two sentences, a numbered definition, and an energy equation.">
 </figure>
 </div>
 
@@ -257,7 +256,7 @@ The commands can then be combined without repeating their visual definitions:
 </div>
 <figure class="latex-example__output">
 <figcaption>Compiled result</figcaption>
-<img src="../assets/blog/latex-style-guide/macro-notation.png" width="620" height="183" loading="lazy" decoding="async" alt="Bold vector x in the real numbers, a conditional expectation, a fraction in absolute-value bars, and an inner product.">
+<img src="../assets/blog/latex-style-guide/macro-notation.webp" width="620" height="183" loading="lazy" decoding="async" alt="Bold vector x in the real numbers, a conditional expectation, a fraction in absolute-value bars, and an inner product.">
 </figure>
 </div>
 
@@ -301,7 +300,7 @@ When several aligned lines form one derivation and need one number, place `align
 </div>
 <figure class="latex-example__output">
 <figcaption>Compiled result</figcaption>
-<img src="../assets/blog/latex-style-guide/aligned-one-number.png" width="925" height="198" loading="lazy" decoding="async" alt="A two-line completing-the-square derivation aligned at equals signs and carrying one equation number.">
+<img src="../assets/blog/latex-style-guide/aligned-one-number.webp" width="925" height="198" loading="lazy" decoding="async" alt="A two-line completing-the-square derivation aligned at equals signs and carrying one equation number.">
 </figure>
 </div>
 
@@ -321,7 +320,7 @@ If each row makes a separately referenced claim, use `align` and label the rows 
 </div>
 <figure class="latex-example__output">
 <figcaption>Compiled result</figcaption>
-<img src="../assets/blog/latex-style-guide/aligned-two-numbers.png" width="868" height="195" loading="lazy" decoding="async" alt="A quadratic function and its derivative aligned at equals signs with a separate number for each row.">
+<img src="../assets/blog/latex-style-guide/aligned-two-numbers.webp" width="868" height="195" loading="lazy" decoding="async" alt="A quadratic function and its derivative aligned at equals signs with a separate number for each row.">
 </figure>
 </div>
 
@@ -361,7 +360,7 @@ As shown in \cref{fig:error-rate}, the error decreases with sample size.
 </div>
 <figure class="latex-example__output">
 <figcaption>Compiled result</figcaption>
-<img src="../assets/blog/latex-style-guide/cross-references.png" width="830" height="183" loading="lazy" decoding="async" alt="Two compiled sentences in which cleveref supplies figure and theorem names and numbers.">
+<img src="../assets/blog/latex-style-guide/cross-references.webp" width="830" height="183" loading="lazy" decoding="async" alt="Two compiled sentences in which cleveref supplies figure and theorem names and numbers.">
 </figure>
 </div>
 
@@ -427,7 +426,7 @@ The implementation details are documented with the results
 </div>
 <figure class="latex-example__output">
 <figcaption>Compiled result</figcaption>
-<img src="../assets/blog/latex-style-guide/citations.png" width="1368" height="375" loading="lazy" decoding="async" alt="Author-year citations followed by a formatted bibliography entry with journal details and DOI.">
+<img src="../assets/blog/latex-style-guide/citations.webp" width="1368" height="375" loading="lazy" decoding="async" alt="Author-year citations followed by a formatted bibliography entry with journal details and DOI.">
 </figure>
 </div>
 
@@ -463,7 +462,7 @@ Make labels legible at final size, include units, and distinguish series by mark
 </div>
 <figure class="latex-example__output">
 <figcaption>Compiled result</figcaption>
-<img src="../assets/blog/latex-style-guide/figure.png" width="1365" height="713" loading="lazy" decoding="async" alt="A numbered figure with a line plot of error rate against sample size and a descriptive caption.">
+<img src="../assets/blog/latex-style-guide/figure.webp" width="1365" height="713" loading="lazy" decoding="async" alt="A numbered figure with a line plot of error rate against sample size and a descriptive caption.">
 </figure>
 </div>
 
@@ -503,7 +502,7 @@ The `siunitx` package aligns numbers by decimal marker and formats quantities co
 </div>
 <figure class="latex-example__output">
 <figcaption>Compiled result</figcaption>
-<img src="../assets/blog/latex-style-guide/table.png" width="708" height="280" loading="lazy" decoding="async" alt="A numbered booktabs table comparing the runtime and accuracy of two methods, with decimals aligned.">
+<img src="../assets/blog/latex-style-guide/table.webp" width="708" height="280" loading="lazy" decoding="async" alt="A numbered booktabs table comparing the runtime and accuracy of two methods, with decimals aligned.">
 </figure>
 </div>
 
@@ -575,7 +574,7 @@ def newton(f, derivative, x, tolerance=1e-8):
 </div>
 <figure class="latex-example__output">
 <figcaption>Compiled result</figcaption>
-<img src="../assets/blog/latex-style-guide/code-listing.png" width="1385" height="308" loading="lazy" decoding="async" alt="A framed Python listing with syntax colors, preserved indentation, line numbers, and a caption.">
+<img src="../assets/blog/latex-style-guide/code-listing.webp" width="1385" height="308" loading="lazy" decoding="async" alt="A framed Python listing with syntax colors, preserved indentation, line numbers, and a caption.">
 </figure>
 </div>
 
@@ -611,7 +610,7 @@ When a proof ends in displayed mathematics, `\qedhere` can place the end mark co
 </div>
 <figure class="latex-example__output">
 <figcaption>Compiled result</figcaption>
-<img src="../assets/blog/latex-style-guide/proof.png" width="1360" height="210" loading="lazy" decoding="async" alt="A proof with an italic heading, a displayed triangle inequality, and the end-of-proof mark aligned to the display.">
+<img src="../assets/blog/latex-style-guide/proof.webp" width="1360" height="210" loading="lazy" decoding="async" alt="A proof with an italic heading, a displayed triangle inequality, and the end-of-proof mark aligned to the display.">
 </figure>
 </div>
 
@@ -650,7 +649,7 @@ The combination of `algorithm` and `algpseudocode` is widely available; `algorit
 </div>
 <figure class="latex-example__output">
 <figcaption>Compiled result</figcaption>
-<img src="../assets/blog/latex-style-guide/algorithm.png" width="1365" height="438" loading="lazy" decoding="async" alt="A numbered fixed-point algorithm with indented loop and condition blocks, a stopping test, and a failure return.">
+<img src="../assets/blog/latex-style-guide/algorithm.webp" width="1365" height="438" loading="lazy" decoding="async" alt="A numbered fixed-point algorithm with indented loop and condition blocks, a stopping test, and a failure return.">
 </figure>
 </div>
 

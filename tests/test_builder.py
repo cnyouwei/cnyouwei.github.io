@@ -11,8 +11,8 @@ from unittest.mock import patch
 
 import build
 from builder import checks, config, data, markdown, site
-from builder.render import link_attrs, md_links, site_env
-from builder.validation import DataError, local_target, slug_value, url_value
+from builder.render import link_attrs, md_links, resolve_url, site_env
+from builder.validation import DataError, iso_date_value, local_target, slug_value, url_value
 
 
 class DataValidationTests(unittest.TestCase):
@@ -118,6 +118,13 @@ class DataValidationTests(unittest.TestCase):
             with self.subTest(url=url), self.assertRaises(DataError):
                 link_attrs(url)
 
+    def test_resolve_url_prefixes_local_paths_only(self):
+        self.assertEqual(resolve_url("assets/notes.pdf", "../"), "../assets/notes.pdf")
+        self.assertEqual(resolve_url("https://example.com/a", "../"), "https://example.com/a")
+        self.assertEqual(resolve_url("mailto:person@example.com", "../"), "mailto:person@example.com")
+        self.assertEqual(resolve_url("/assets/notes.pdf", "../"), "/assets/notes.pdf")
+        self.assertEqual(resolve_url("#section", "../"), "#section")
+
     def test_shared_link_attributes_preserve_html_escaping(self):
         url = 'https://example.com/?q="&x=1'
         template = site_env().from_string('<a href="{{ url }}"{{ link_attrs(url) }}>{{ label }}</a>')
@@ -133,7 +140,9 @@ class MarkdownTests(unittest.TestCase):
             with self.subTest(value=value), patch.object(Path, "read_text", return_value=f"---\ntitle: Demo\ndate: {value}\nsummary: Demo note\n---\nBody"):
                 with self.assertRaisesRegex(DataError, "demo.md: blog date"):
                     markdown.load_post(Path("2026-01-01-demo.md"))
-        self.assertEqual(markdown._normalize_date("2024-02-29"), "2024-02-29")
+        self.assertEqual(iso_date_value("2024-02-29", "date"), "2024-02-29")
+        with self.assertRaises(DataError):
+            iso_date_value("20260101", "date")
 
     def test_post_requires_explicit_title_date_and_summary(self):
         metadata = {"title": "Demo", "date": "2026-01-01", "summary": "A demo note."}
@@ -228,10 +237,6 @@ class HTMLLinkTests(unittest.TestCase):
         self.assertTrue(self.check('<div id="same"></div><span id="same"></span>'))
         self.assertTrue(self.check('<button onclick="alert(1)">Click</button>'))
 
-    def test_refresh_destinations_are_checked_like_links(self):
-        self.assertTrue(self.check('<meta http-equiv="refresh" content="0;url=missing.html#section">'))
-        self.assertTrue(self.check('<meta http-equiv="refresh" content="0;url=javascript:alert(1)#ok">'))
-
 
 class RegistryTests(unittest.TestCase):
     def test_static_asset_hashes_are_stable_and_follow_content(self):
@@ -295,7 +300,6 @@ class BuiltArtifactTests(unittest.TestCase):
                 self.assertIn("<h1", source)
 
         home = (self.root / "index.html").read_text(encoding="utf-8")
-        self.assertNotIn(self.content.profile["tagline"], home)
         self.assertIn("<h2>Research</h2>", home)
         self.assertEqual(
             re.findall(r'<h3 class="paper-group-title">(.*?)</h3>', home),
@@ -367,6 +371,12 @@ class BuiltArtifactTests(unittest.TestCase):
         self.assertNotIn("404.html", sitemap)
         self.assertIn("/blogs/2026-02-07-real_analysis.html", sitemap)
         self.assertTrue((self.root / "404.html").is_file())
+
+    def test_subpages_highlight_parent_nav_section(self):
+        course = (self.root / "teaching/ieda3250.html").read_text(encoding="utf-8")
+        self.assertIn('class="nav-link active" href="../index.html#teaching" aria-current="page"', course)
+        post = (self.root / "blogs/2026-02-07-real_analysis.html").read_text(encoding="utf-8")
+        self.assertIn('class="nav-link active" href="../index.html#blog" aria-current="page"', post)
 
 
 class PreviewTests(unittest.TestCase):

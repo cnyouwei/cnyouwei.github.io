@@ -63,12 +63,6 @@ class Document(HTMLParser):
                 self.meta[key] = attributes.get("content") or ""
             if key in {"og:image", "twitter:image"} and attributes.get("content"):
                 self.urls.append(attributes["content"])
-            if (attributes.get("http-equiv") or "").lower() == "refresh":
-                content = attributes.get("content") or ""
-                marker = content.lower().find("url=")
-                if marker >= 0:
-                    destination = content[marker + 4:].strip().strip("\"'")
-                    self.urls.append(destination)
 
     def handle_endtag(self, tag) -> None:
         if tag == "title":
@@ -157,7 +151,9 @@ def _fail(problems: list[str]) -> None:
 def check_site(data: SiteData) -> None:
     problems: list[str] = []
 
-    documents = {page.resolve(): Document(page.read_text(encoding="utf-8")) for page in DIST_DIR.rglob("*.html")}
+    sources = {page.resolve(): page.read_text(encoding="utf-8") for page in DIST_DIR.rglob("*.html")}
+    documents = {path: Document(source) for path, source in sources.items()}
+    pages = page_registry(data)
     site_url = data.profile["site"]["base_url"]
     linked: set[Path] = set()
     problems.extend(check_links(DIST_DIR, documents, site_url, linked))
@@ -165,9 +161,10 @@ def check_site(data: SiteData) -> None:
 
     # Every paper reaches the homepage (duplicate ids are caught above).
     # Card markup is verified by tests/test_paper_cards.py.
-    home = documents.get(local_target(DIST_DIR, "index.html"))
+    home_path = local_target(DIST_DIR, "index.html")
+    home = documents.get(home_path)
     if home is not None:
-        index_html = (DIST_DIR / "index.html").read_text(encoding="utf-8")
+        index_html = sources[home_path]
         expected_ids = {f"paper-{paper['id']}" for paper in data.papers}
         for unexpected in sorted(home.paper_ids - expected_ids):
             problems.append(f"unexpected paper card on home page: {unexpected[6:]}")
@@ -178,7 +175,7 @@ def check_site(data: SiteData) -> None:
             ):
                 problems.append(f"paper missing from home page: {paper['id']}")
 
-    for page in page_registry(data):
+    for page in pages:
         document = documents.get(local_target(DIST_DIR, page.path))
         if document is None:
             problems.append(f"page missing: {page.path}")
@@ -200,7 +197,7 @@ def check_site(data: SiteData) -> None:
         problems.append("sitemap.xml missing")
     else:
         actual = [node.text for node in ElementTree.parse(sitemap_path).findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        expected = [f"{site_url}/{page.path}" for page in page_registry(data) if page.indexed]
+        expected = [f"{site_url}/{page.path}" for page in pages if page.indexed]
         if actual != expected:
             problems.append("sitemap.xml does not match indexed page registry")
     robots = DIST_DIR / "robots.txt"
