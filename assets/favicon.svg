@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#21507b"/>
+      <stop offset="100%" stop-color="#102e4b"/>
+    </linearGradient>
+    <path id="w" d="M6.78 13.50 H14.13 V15.27 L13.57 15.27 Q13.11 15.27 13.31 16.29 L16.85 34.26 L21.94 16.27 Q22.22 15.27 21.87 15.27 L21.43 15.27 V13.50 H28.38 V15.27 L27.90 15.27 Q27.51 15.27 27.74 16.28 L32.02 34.42 L36.74 16.27 Q37.00 15.27 36.59 15.27 L36.09 15.27 V13.50 H41.62 V15.27 L40.48 15.27 Q39.55 15.27 39.28 16.27 L33.03 39.50 H30.69 L24.04 17.81 L17.71 39.50 H15.37 L9.14 16.27 Q8.87 15.27 7.93 15.27 L6.78 15.27 Z"/>
+    <mask id="cut">
+      <rect width="64" height="64" fill="#fff"/>
+      <use href="#w" fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="10.5" fill="none" stroke="#faf9f6" stroke-opacity=".2" stroke-width="1"/>
+  <path fill="#9ecaf2" mask="url(#cut)" d="M35.35 24.50 H42.70 V26.27 L42.39 26.27 Q42.14 26.27 42.57 27.21 L46.79 36.46 L51.83 27.18 Q52.33 26.27 52.14 26.27 L51.92 26.27 V24.50 H57.45 V26.27 L55.96 26.27 Q54.92 26.27 54.44 27.19 L48.55 38.54 L48.55 47.48 Q48.55 48.73 49.49 48.73 L50.64 48.73 V50.50 H42.16 V48.73 L43.31 48.73 Q44.25 48.73 44.25 47.48 L44.25 38.54 L38.36 27.19 Q37.88 26.27 36.84 26.27 L35.35 26.27 Z"/>
+  <use href="#w" fill="#faf9f6"/>
+</svg>
