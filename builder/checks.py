@@ -47,7 +47,7 @@ class Document(HTMLParser):
             if tag == "article" and element_id.startswith("paper-"):
                 self.paper_ids.add(element_id)
         for name, value in attrs:
-            if name in ("href", "src", "poster") and value is not None:
+            if name in ("href", "src") and value is not None:
                 self.urls.append(value)
             if name.startswith("on") or name == "srcdoc":
                 self.problems.append(f"unsafe inline HTML attribute: {name}")

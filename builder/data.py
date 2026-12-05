@@ -180,7 +180,7 @@ def _validate_profile(profile: dict[str, Any]) -> dict[str, Any]:
         if "thesis" in entry:
             thesis = object_value(entry["thesis"], "profile.json education thesis")
             text_value(_require(thesis, "title", "profile.json education thesis"), "profile.json thesis title")
-            _check_local_url(thesis.get("url", ""), "profile.json education thesis")
+            _check_local_url(_require(thesis, "url", "profile.json education thesis"), "profile.json education thesis")
     return profile
 
 
@@ -215,7 +215,7 @@ def _validate_talks(payload: dict[str, Any]) -> dict[str, Any]:
     _optional_strings(payload, ("coauthor_note",), "talks.json")
     for talk in list_value(_require(payload, "conference_talks", "talks.json"), "talks.json conference_talks"):
         text_value(_require(talk, "title", "talks.json conference_talks"), "talks.json title")
-        venues = list_value(_require(talk, "venues", f"talks.json[{talk.get('title', '?')}]"), "talks.json venues")
+        venues = list_value(_require(talk, "venues", f"talks.json[{talk['title']}]"), "talks.json venues")
         for venue in venues:
             text_value(_require(venue, "venue", f"talks.json[{talk['title']}]"), "talks.json venue")
             if "by_coauthor" in venue:
@@ -223,7 +223,7 @@ def _validate_talks(payload: dict[str, Any]) -> dict[str, Any]:
     for talk in list_value(_require(payload, "invited_talks", "talks.json"), "talks.json invited_talks"):
         text_value(_require(talk, "host", "talks.json invited_talks"), "talks.json host")
         _optional_strings(talk, ("title",), "talks.json invited_talks")
-        years = list_value(_require(talk, "years", f"talks.json invited[{talk.get('host', '?')}]"), "talks.json years")
+        years = list_value(_require(talk, "years", f"talks.json invited[{talk['host']}]"), "talks.json years")
         if not years:
             raise DataError("talks.json years: expected calendar years as integers")
         for year in years:

@@ -64,12 +64,16 @@
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font: 1rem/1.7 var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
+main { flex: 1; }
 h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; }
 h1 { margin: 0 0 0.45em; font-size: clamp(2.25rem, 4.6vw, 3.3rem); }
 h2 { margin: 0 0 0.65em; font-size: clamp(1.6rem, 3vw, 2rem); }
@@ -318,7 +322,8 @@ mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow-x: auto; 
 .snapshot dd { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; }
 .course .section-header { margin-top: 1.7rem; }
 .course .split-grid { margin-bottom: 3rem; }
-.not-found { max-width: 48rem; padding-block: 3rem; }
+.not-found { padding-block: 3rem; }
+.not-found p { max-width: 56ch; }
 
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2rem; }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.25rem; color: var(--text-muted); font-size: 0.78rem; }
@@ -341,8 +346,9 @@ mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow-x: auto; 
     padding: 0.6rem 1.25rem; background: var(--bg); border-bottom: 1px solid var(--line);
     flex-direction: column; align-items: stretch;
   }
-  .nav-ready .site-nav.open { display: flex; }
-  .nav-ready .nav-link { min-height: 44px; display: flex; align-items: center; }
+  .nav-ready .site-nav.open { display: flex; box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.14); }
+  :root[data-theme="dark"] .nav-ready .site-nav.open { box-shadow: 0 14px 28px -8px rgb(0 0 0 / 0.48); }
+  .nav-ready .nav-link { min-height: 44px; display: flex; align-items: center; padding-inline: 0; }
   .hero-grid { grid-template-columns: minmax(0, 1fr) 120px; gap: 1.3rem; }
   .hero-title { font-size: 0.88rem; }
   .split-grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -373,10 +379,11 @@ mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow-x: auto; 
     --accent: #333; --line: #bbb; --line-strong: #999;
   }
   html { scroll-behavior: auto; }
-  body { background: #fff; color: #000; font-size: 10pt; }
+  body { display: block; min-height: 0; background: #fff; color: #000; font-size: 10pt; }
   .site-header, .skip-link, .back-to-top, .site-footer, .controls, .papers-status-row, .math-load-status { display: none !important; }
   .container { max-width: none; padding: 0; }
   .section { padding-block: 1.5rem; }
+  .hero-portrait img { box-shadow: none; }
   .paper, .course-card, .blog-card, .student-card, .timeline-item { break-inside: avoid; }
   .paper-abstract summary { display: none; }
   .badge { color: #222; background: #eee; border-color: #ccc; }

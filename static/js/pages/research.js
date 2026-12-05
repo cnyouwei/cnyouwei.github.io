@@ -71,7 +71,7 @@
     status.textContent = visible.length === papers.length
       ? `${papers.length} papers`
       : `${visible.length} of ${papers.length} papers`;
-    if (clearButton) clearButton.hidden = !filtered;
+    clearButton.hidden = !filtered;
     document.dispatchEvent(new Event('wy:layoutchange'));
   }
 
@@ -79,7 +79,7 @@
     control.addEventListener('change', apply);
   }
   search.addEventListener('input', apply);
-  clearButton?.addEventListener('click', () => {
+  clearButton.addEventListener('click', () => {
     typeFilter.value = 'all';
     topicFilter.value = 'all';
     sortOrder.value = 'chronological';

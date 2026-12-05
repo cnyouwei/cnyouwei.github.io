@@ -103,7 +103,7 @@ def build_context(data: SiteData) -> dict[str, Any]:
         "sameAs": [link["url"] for link in profile["links"] if urlsplit(link["url"]).scheme == "https"],
     }
     return {
-        "profile": data.profile,
+        "profile": profile,
         "site_url": site_url,
         "share_image_url": share_image_url,
         "person_json": person_json,
@@ -226,7 +226,7 @@ def build_site(data: SiteData) -> None:
     ElementTree.ElementTree(sitemap).write(DIST_DIR / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     (DIST_DIR / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {context['site_url']}/sitemap.xml\n", encoding="utf-8")
 
-    published = sum(1 for c in data.teaching["courses"] if c.get("published"))
+    published = sum(1 for c in data.teaching["courses"] if c["published"])
     print(
         f"Site built: {len(data.papers)} papers, {len(data.posts)} posts, "
         f"{published} course pages -> {DIST_DIR}"

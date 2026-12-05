@@ -15,6 +15,7 @@
     announcement.className = 'sr-only';
     announcement.setAttribute('role', 'status');
     body.append(announcement);
+    let announceTimer;
 
     for (const pre of blocks) {
       const code = pre.querySelector('code');
@@ -25,7 +26,7 @@
       button.textContent = 'Copy';
       button.setAttribute('aria-label', 'Copy code to clipboard');
 
-      let timer;
+      let buttonTimer;
       button.addEventListener('click', () => {
         navigator.clipboard.writeText(code.textContent || '').then(() => {
           button.textContent = 'Copied';
@@ -34,11 +35,10 @@
           button.textContent = 'Try again';
           announcement.textContent = 'Copy failed. Select and copy the code manually.';
         }).then(() => {
-          clearTimeout(timer);
-          timer = setTimeout(() => {
-            button.textContent = 'Copy';
-            announcement.textContent = '';
-          }, 2000);
+          clearTimeout(buttonTimer);
+          buttonTimer = setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+          clearTimeout(announceTimer);
+          announceTimer = setTimeout(() => { announcement.textContent = ''; }, 2000);
         });
       });
 

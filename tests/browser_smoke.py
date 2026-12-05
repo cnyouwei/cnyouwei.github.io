@@ -310,7 +310,6 @@ class BrowserSmoke(unittest.TestCase):
             f"Promise.all({json.dumps(probes)}.map(url => fetch(url))).then(() => {{ document.documentElement.dataset.analyticsProbe = 'done'; }});"
         ))
         def serve_production(route):
-            from urllib.parse import unquote
             path = unquote(urlsplit(route.request.url).path).lstrip("/") or "index.html"
             target = (ROOT / "dist" / path).resolve()
             if not target.is_relative_to((ROOT / "dist").resolve()) or not target.is_file():

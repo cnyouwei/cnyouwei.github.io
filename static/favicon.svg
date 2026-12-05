@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#193f63"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#ffffff">W</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b43429"/>
+      <stop offset="100%" stop-color="#841f18"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="9" fill="url(#bg)"/>
+  <rect x="4" y="4" width="56" height="56" rx="6" fill="none" stroke="#faf9f6" stroke-opacity=".46" stroke-width="1.4"/>
+  <path d="M32 5 V59 M5 32 H59" fill="none" stroke="#faf9f6" stroke-opacity=".3" stroke-width="1"/>
+  <g fill="none" stroke="#faf9f6" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="2.5" d="M9.9 9.9 V23.8 Q9.9 26.3 12.4 26.3 H16.1 Q18.1 26.3 18.1 24.3 V11.4 M18.1 24.3 Q18.1 26.3 20.1 26.3 H23.8 Q26.3 26.3 26.3 23.8 V9.9"/>
+    <path stroke-width="2.5" d="M38.6 9.9 V16.4 Q38.6 18.8 41.0 18.8 H50.8 Q53.2 18.8 53.2 16.4 V9.9 M45.9 18.8 V26.3"/>
+    <path stroke-width="2.3" d="M9.9 42.3 H26.3 M23.6 37.0 V39.0 M16.3 37.0 V45.8 Q16.3 52.8 9.8 54.8 M20.3 42.3 V52.2 Q20.3 54.7 22.8 54.7 H24.4 Q26.4 54.7 26.4 52.5 V48.9"/>
+    <path stroke-width="1.65" d="M38.8 39.5 V37.9 Q38.8 36.7 40.0 36.7 H52.0 Q53.2 36.7 53.2 37.9 V39.5 M46.0 36.7 V39.5 M40.0 42.1 V48.5 Q40.0 53.1 37.2 55.1 M40.0 42.1 H51.2 Q52.2 42.1 52.2 43.1 V45.2 M40.0 45.3 H52.2 Q53.2 45.3 53.2 46.3 V48.4 M40.0 48.5 H53.5 Q54.6 48.5 54.6 49.6 V53.6 Q54.6 55.1 52.8 55.1 M41.5 51.8 V54.8 M44.3 51.8 V54.8 M47.1 51.8 V54.8 M49.9 51.8 V54.8"/>
+  </g>
+</svg>
