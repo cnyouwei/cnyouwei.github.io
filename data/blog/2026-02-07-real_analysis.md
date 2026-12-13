@@ -107,9 +107,11 @@ The Vitali covering theorem provides the geometric engine needed to pass from lo
 Radon measures enter as the natural setting for measure differentiation, and the Radon–Nikodym theorem plays the role of a generalized Newton–Leibniz principle: absolute continuity of measures is equivalent to representability by a density function, and the density is obtained via differentiation of measures.
 
 The chapter then specializes these ideas back to one-variable analysis. Monotone functions are differentiable a.e.; functions of bounded variation decompose as differences of monotone functions; absolutely continuous functions are exactly those for which the Newton–Leibniz formula holds in its strongest meaningful form:
+
 \[
 f(b)-f(a) = \int_a^b f'(t)\,dt.
 \]
+
 In this way, the text closes the loop: the modern integral is not a replacement for calculus, but its completion.
 
 ## How to read effectively
@@ -218,10 +220,12 @@ flowchart TB
 - **Tonelli (nonnegative)**: allows iterated integrals and swapping order.
 - **Fubini (\(L^1\))**: same, under absolute integrability.
 - **Layer-cake**: for \(f\ge 0\),
-\[
-\int_E f(x)\,dx=\int_0^\infty m(\{x\in E: f(x)>y\})\,dy.
-\]
-Use: distribution-function proofs, estimates, rearrangement-type arguments.
+
+    \[
+    \int_E f(x)\,dx=\int_0^\infty m(\{x\in E: f(x)>y\})\,dy.
+    \]
+
+    Use: distribution-function proofs, estimates, rearrangement-type arguments.
 
 ### Limit theorems
 
