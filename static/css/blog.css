@@ -109,10 +109,8 @@
 .post-body pre.mermaid { background: var(--surface); text-align: center; }
 .post-body pre.mermaid svg { display: block; min-width: 40rem; max-width: 100%; height: auto; margin-inline: auto; }
 
-/* Math is allowed to scroll inside its own line instead of widening the page. */
-.post-body .arithmatex { max-width: 100%; }
-div.arithmatex { overflow-x: auto; overflow-y: hidden; padding-block: 0.15rem; }
-span.arithmatex { display: inline-block; max-width: 100%; vertical-align: baseline; overflow-x: auto; overflow-y: hidden; }
+/* Only display equations scroll. Inline math needs MathJax's natural text baseline. */
+div.arithmatex { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 0.15rem; }
 
 /* Diagram node palettes: a post assigns them with `class nodeA,nodeB tone1;`.
    Mermaid's own classDef cannot read CSS variables, hence !important. */

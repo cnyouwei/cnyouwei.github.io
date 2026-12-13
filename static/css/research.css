@@ -46,22 +46,24 @@
 /* Publications and working papers. */
 .paper-group:not([hidden]) ~ .paper-group { margin-top: 2.25rem; }
 .paper-group-title { margin: 0; padding-bottom: 0.8rem; border-bottom: 1px solid var(--line-strong); }
-.paper { padding-block: 1.4rem; scroll-margin-top: calc(var(--header-height) + 1rem); }
+.paper {
+  /* Allow room for longer venue names while preserving the desktop title alignment. */
+  --year-col: 3.875rem; --year-gap: 0.625rem;
+  padding-block: 1.4rem; scroll-margin-top: calc(var(--header-height) + 1rem);
+}
 .paper:not([hidden]) ~ .paper { border-top: 1px solid var(--line); }
+.paper-index { min-width: 0; line-height: 1.4; color: var(--text-muted); }
+.paper-venue-badge {
+  display: block; margin-top: 0.18rem; overflow-wrap: anywhere;
+  font-size: 0.75rem; font-weight: 500; text-decoration: none;
+}
 .paper-entry { overflow-wrap: anywhere; min-width: 0; }
 .paper-title { margin: 0 0 0.25rem; font-size: 1.125rem; line-height: 1.42; font-weight: 600; letter-spacing: -0.012em; }
 .paper-authors { margin: 0; font-size: 0.96875rem; line-height: 1.6; color: var(--text-muted); }
 .author-me { color: var(--text); font-weight: 600; }
-.paper-publication {
-  display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between;
-  gap: 0.3rem 1.25rem; margin-top: 0.18rem; color: var(--text-muted);
-}
-.paper-venue, .paper-note { margin: 0; font-size: 0.90625rem; line-height: 1.55; }
+.paper-venue, .paper-note { margin: 0.18rem 0 0; font-size: 0.90625rem; line-height: 1.55; color: var(--text-muted); }
 .paper-venue { font-style: italic; }
-.paper-note { margin-top: 0.25rem; color: var(--text-muted); }
-.paper-meta { font-size: 0.8rem; line-height: 1.55; }
-.paper-meta > span + span::before { content: "·"; margin-inline: 0.35rem; color: var(--accent); }
-.paper-venue-badge { font-weight: 600; letter-spacing: 0.02em; }
+.paper-note { margin-top: 0.25rem; }
 .papers-empty { color: var(--text-muted); padding-block: 1rem; }
 
 /* Keep resources and the disclosure together while letting the open body use the full line. */
@@ -85,9 +87,6 @@
   max-width: 80ch; margin-top: 0.6rem; padding-left: 1rem; border-left: 2px solid var(--line);
   color: var(--text-muted); font-size: 0.9375rem; line-height: 1.75;
 }
-.paper-abstract-body mjx-container:not([display="true"]) {
-  display: inline-block; max-width: 100%; vertical-align: baseline; overflow-x: auto; overflow-y: hidden;
-}
 
 @media (max-width: 54rem) {
   .controls { grid-template-columns: minmax(0, 1fr) 9.5rem 9.5rem; }
@@ -99,8 +98,8 @@
   .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topic-field { grid-column: 1 / -1; border-bottom: 1px solid var(--line); }
   .topic-field + .select-field { border-left: 0; }
-  .select-field select { padding-inline: 0.75rem 1.75rem; }
-  .select-field::after { right: 0.75rem; }
+  .select-field select { padding-inline: 0.5rem 1.4rem; }
+  .select-field::after { right: 0.55rem; }
   .paper-links > a, .paper-abstract summary { min-height: 2.5rem; }
   .paper-abstract-body { padding-left: 0.7rem; }
 }

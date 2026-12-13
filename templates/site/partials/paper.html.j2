@@ -17,22 +17,18 @@
 <article class="paper" id="paper-{{ paper.id }}" aria-labelledby="title-{{ paper.id }}"
          data-type="{{ paper.type }}" data-topic="{{ paper.topic }}"
          data-year="{{ paper.year }}" data-search="{{ paper.search_blob }}">
-  <span class="paper-year">{{ paper.year }}</span>
+  <div class="paper-index">
+    <span class="paper-year">{{ paper.year }}</span>
+    {% if paper.venue_abbrev %}
+    <abbr class="paper-venue-badge" title="{{ paper.venue }}">{{ paper.venue_abbrev }}</abbr>
+    {% endif %}
+  </div>
   <div class="paper-entry">
     <h4 class="paper-title" id="title-{{ paper.id }}">{{ paper.title }}</h4>
     <p class="paper-authors">{{ paper.authors | author_list(highlight_authors) }}</p>
-    <div class="paper-publication">
-      {% if paper.citation %}
-      <p class="paper-venue">{{ paper.citation }}</p>
-      {% endif %}
-      <div class="paper-meta">
-        {% if paper.venue_abbrev %}
-        <span class="paper-venue-badge" title="{{ paper.venue_tier_label }}">{{ paper.venue_abbrev }}</span>
-        {% endif %}
-        <span class="paper-type-badge">{{ badge_labels[paper.type] }}</span>
-        <span class="paper-topic">{{ paper.topic }}</span>
-      </div>
-    </div>
+    {% if paper.citation %}
+    <p class="paper-venue">{{ paper.citation }}</p>
+    {% endif %}
     {% if paper.note %}
     <p class="paper-note">{{ paper.note }}</p>
     {% endif %}

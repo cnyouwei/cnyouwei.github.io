@@ -14,7 +14,6 @@
   display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; font-size: 0.83rem; font-variant-numeric: tabular-nums;
 }
 .course-index-meta span { min-width: 5.3em; text-align: right; }
-.course-soon { margin-left: 0.4em; white-space: nowrap; font: 500 0.8rem var(--font-sans); letter-spacing: 0; color: var(--accent); }
 
 .course { overflow-wrap: anywhere; }
 .course-head h1 { margin-bottom: 0.7rem; text-wrap: balance; }

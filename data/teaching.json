@@ -1,5 +1,5 @@
 {
-  "_comment": "Courses shown in the site #teaching hub. published: true generates teaching/<slug>.html; published: false shows a Coming Soon card. The CV is maintained separately in CV.tex and CV.pdf; review both when course details change.",
+  "_comment": "Published courses get a page at teaching/<slug>.html. Other courses appear in the teaching list without a link. Review the separately maintained CV.tex and CV.pdf when course details change.",
   "courses": [
     {
       "slug": "ieda3250",
