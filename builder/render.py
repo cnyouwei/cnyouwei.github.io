@@ -75,5 +75,6 @@ def site_env() -> Environment:
     )
     env.globals["link_attrs"] = link_attrs
     env.globals["resolve_url"] = resolve_url
+    env.filters["author_list"] = author_list
     env.filters["md_links"] = md_links
     return env

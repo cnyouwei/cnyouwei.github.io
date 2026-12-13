@@ -11,8 +11,6 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
-from markupsafe import escape as jinja_escape
-
 from .config import DIST_DIR, PUBLISHED_UNLINKED_PDFS
 from .data import SiteData
 from .site import page_registry
@@ -25,7 +23,9 @@ class Document(HTMLParser):
     def __init__(self, source: str) -> None:
         super().__init__(convert_charrefs=True)
         self.ids: set[str] = set()
-        self.paper_ids: set[str] = set()
+        self.paper_titles: dict[str, list[str]] = {}
+        self._card: list[str] | None = None
+        self._in_paper_title = False
         self.duplicate_ids: set[str] = set()
         self.urls: list[str] = []
         self.problems: list[str] = []
@@ -45,7 +45,14 @@ class Document(HTMLParser):
                 self.duplicate_ids.add(element_id)
             self.ids.add(element_id)
             if tag == "article" and element_id.startswith("paper-"):
-                self.paper_ids.add(element_id)
+                self._card = self.paper_titles.setdefault(element_id[6:], [])
+        if (
+            self._card is not None
+            and tag == "h4"
+            and "paper-title" in (attributes.get("class") or "").split()
+        ):
+            self._card.append("")
+            self._in_paper_title = True
         for name, value in attrs:
             if name in ("href", "src") and value is not None:
                 self.urls.append(value)
@@ -67,10 +74,17 @@ class Document(HTMLParser):
     def handle_endtag(self, tag) -> None:
         if tag == "title":
             self._in_title = False
+        elif tag == "h4":
+            self._in_paper_title = False
+        elif tag == "article":
+            self._card = None
+            self._in_paper_title = False
 
     def handle_data(self, value) -> None:
         if self._in_title:
             self.title += value
+        elif self._in_paper_title and self._card is not None:
+            self._card[-1] += value
 
 
 def check_links(
@@ -138,6 +152,19 @@ def check_pdf_inventory(assets: Path, linked: set[Path]) -> list[str]:
     return problems
 
 
+def check_paper_headings(home: Document, papers: list[dict]) -> list[str]:
+    """A title elsewhere on the page cannot substitute for its own card heading."""
+    titles = {paper["id"]: paper["title"] for paper in papers}
+    problems = [
+        f"unexpected paper card on home page: {key}"
+        for key in sorted(home.paper_titles.keys() - titles.keys())
+    ]
+    for key, title in titles.items():
+        if home.paper_titles.get(key) != [title]:
+            problems.append(f"missing or incorrect paper heading: {key}")
+    return problems
+
+
 class CheckError(Exception):
     pass
 
@@ -148,35 +175,23 @@ def _fail(problems: list[str]) -> None:
         raise CheckError(f"Build verification failed:\n{bullet_list}")
 
 
-def check_site(data: SiteData) -> None:
-    problems: list[str] = []
-
-    sources = {page.resolve(): page.read_text(encoding="utf-8") for page in DIST_DIR.rglob("*.html")}
-    documents = {path: Document(source) for path, source in sources.items()}
+def check_site(data: SiteData, *, output_dir: Path = DIST_DIR) -> None:
+    documents = {
+        page.resolve(): Document(page.read_text(encoding="utf-8"))
+        for page in output_dir.rglob("*.html")
+    }
     pages = page_registry(data)
     site_url = data.profile["site"]["base_url"]
     linked: set[Path] = set()
-    problems.extend(check_links(DIST_DIR, documents, site_url, linked))
-    problems.extend(check_pdf_inventory(DIST_DIR / "assets", linked))
+    problems = check_links(output_dir, documents, site_url, linked)
+    problems.extend(check_pdf_inventory(output_dir / "assets", linked))
 
-    # Every paper reaches the homepage (duplicate ids are caught above).
-    # Card markup is verified by tests/test_paper_cards.py.
-    home_path = local_target(DIST_DIR, "index.html")
-    home = documents.get(home_path)
+    home = documents.get(local_target(output_dir, "index.html"))
     if home is not None:
-        index_html = sources[home_path]
-        expected_ids = {f"paper-{paper['id']}" for paper in data.papers}
-        for unexpected in sorted(home.paper_ids - expected_ids):
-            problems.append(f"unexpected paper card on home page: {unexpected[6:]}")
-        for paper in data.papers:
-            if (
-                f"paper-{paper['id']}" not in home.paper_ids
-                or str(jinja_escape(paper["title"])) not in index_html
-            ):
-                problems.append(f"paper missing from home page: {paper['id']}")
+        problems.extend(check_paper_headings(home, data.papers))
 
     for page in pages:
-        document = documents.get(local_target(DIST_DIR, page.path))
+        document = documents.get(local_target(output_dir, page.path))
         if document is None:
             problems.append(f"page missing: {page.path}")
             continue
@@ -184,7 +199,7 @@ def check_site(data: SiteData) -> None:
             problems.append(f"{page.path}: expected one h1, found {document.h1_count}")
         if document.title.strip() != page.title:
             problems.append(f"{page.path}: missing or incorrect page title")
-        expected_url = f"{site_url}/{page.path}"
+        expected_url = page.url(site_url)
         if document.canonicals != [expected_url]:
             problems.append(f"{page.path}: expected one canonical URL {expected_url}")
         for key, value in (("description", page.description), ("og:title", page.title), ("og:description", page.description), ("og:url", expected_url)):
@@ -192,15 +207,15 @@ def check_site(data: SiteData) -> None:
                 problems.append(f"{page.path}: missing or incorrect {key} metadata")
         if not page.indexed and document.meta.get("robots") != "noindex":
             problems.append(f"{page.path}: non-indexed page missing noindex metadata")
-    sitemap_path = DIST_DIR / "sitemap.xml"
+    sitemap_path = output_dir / "sitemap.xml"
     if not sitemap_path.is_file():
         problems.append("sitemap.xml missing")
     else:
         actual = [node.text for node in ElementTree.parse(sitemap_path).findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        expected = [f"{site_url}/{page.path}" for page in pages if page.indexed]
+        expected = [page.url(site_url) for page in pages if page.indexed]
         if actual != expected:
             problems.append("sitemap.xml does not match indexed page registry")
-    robots = DIST_DIR / "robots.txt"
+    robots = output_dir / "robots.txt"
     if not robots.is_file() or f"Sitemap: {site_url}/sitemap.xml" not in robots.read_text(encoding="utf-8"):
         problems.append("robots.txt missing sitemap declaration")
 

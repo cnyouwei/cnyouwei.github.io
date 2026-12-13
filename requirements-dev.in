@@ -1,4 +1,3 @@
--r requirements.in
 -c requirements.txt
-# Browser verification only; the deployed site has no Python/browser runtime.
+# Install alongside requirements.txt for optional browser checks.
 playwright>=1.58,<2

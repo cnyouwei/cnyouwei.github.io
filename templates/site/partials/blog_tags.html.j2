@@ -1,0 +1,9 @@
+{% macro blog_tags(tags) -%}
+  {% if tags %}
+  <div class="blog-tags">
+    {% for tag in tags %}
+    <span class="blog-tag">{{ tag }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+{%- endmacro %}

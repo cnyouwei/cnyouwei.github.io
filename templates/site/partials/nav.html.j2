@@ -1,16 +1,17 @@
 {% set home = '' if page_id == 'home' else root ~ 'index.html' %}
+{% set active = {'course': 'teaching', 'blog-post': 'blog'}.get(page_id) %}
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="{{ home }}#home" aria-label="Go to home">{{ profile.name }}</a>
       <div class="nav-controls">
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false" hidden>
+          <span></span>
+          <span></span>
+        </button>
         <nav class="site-nav" id="site-nav" aria-label="Primary">
-          <a class="nav-link" href="{{ home }}#home">Home</a>
-          <a class="nav-link" href="{{ home }}#research">Research</a>
-          <a class="nav-link" href="{{ home }}#talks">Talks</a>
-          <a class="nav-link{% if page_id == 'course' %} active{% endif %}" href="{{ home }}#teaching"{% if page_id == 'course' %} aria-current="page"{% endif %}>Teaching</a>
-          <a class="nav-link" href="{{ home }}#team">Team</a>
-          <a class="nav-link" href="{{ home }}#about">About</a>
-          <a class="nav-link{% if page_id == 'blog-post' %} active{% endif %}" href="{{ home }}#blog"{% if page_id == 'blog-post' %} aria-current="page"{% endif %}>Blog</a>
+          {% for section in ('home', 'research', 'talks', 'teaching', 'team', 'about', 'blog') %}
+          <a class="nav-link{% if section == active %} active{% endif %}" href="{{ home }}#{{ section }}"{% if section == active %} aria-current="page"{% endif %}>{{ section | capitalize }}</a>
+          {% endfor %}
         </nav>
         <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
           <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -20,10 +21,6 @@
           <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M20.4 14.2a8.7 8.7 0 0 1-10.6-10.6A9.5 9.5 0 1 0 20.4 14.2z"></path>
           </svg>
-        </button>
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false" hidden>
-          <span></span>
-          <span></span>
         </button>
       </div>
     </div>

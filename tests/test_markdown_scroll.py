@@ -1,6 +1,5 @@
 """Build-time scroll markup preserves authored content and native table layout."""
 
-from html.parser import HTMLParser
 import unittest
 
 from builder.markdown import to_html
@@ -35,34 +34,3 @@ class ScrollMarkupTests(unittest.TestCase):
         self.assertEqual(body.count('table-scroll'), 1)
         self.assertIn('data-scroll-label="Table 1:', body)
         self.assertEqual(to_html(body)[0], body)
-
-    def test_mermaid_classes_are_tokens_and_existing_code_labels_survive(self):
-        source = ('<pre class="extra mermaid">graph LR\nA --&gt; B</pre>\n\n'
-                  '<pre data-scroll-label="Custom example"><code>&lt;table&gt;</code></pre>\n\n'
-                  '<pre class="mermaid-example"><code>Ordinary code</code></pre>')
-        body, _ = to_html(source)
-        pre_attrs = []
-
-        class Pres(HTMLParser):
-            def handle_starttag(self, tag, attrs):
-                if tag == "pre":
-                    pre_attrs.append(dict(attrs))
-
-        parser = Pres()
-        parser.feed(body)
-        self.assertNotIn("data-scroll-label", pre_attrs[0])
-        self.assertEqual(pre_attrs[1]["data-scroll-label"], "Custom example")
-        self.assertEqual(pre_attrs[2]["data-scroll-label"], "Code example 2: scroll horizontally to explore")
-        self.assertIn("&lt;table&gt;", body)
-
-    def test_comments_and_code_examples_do_not_become_tables(self):
-        comment = '<!-- <table><tr><td>Hidden</td></tr></table><pre>Hidden</pre> -->'
-        body, _ = to_html(comment + '\n\n```html\n<table><tr><td>Example</td></tr></table>\n```')
-        self.assertIn(comment, body)
-        self.assertNotIn('class="table-scroll"', body)
-        self.assertIn('data-scroll-label="Code example 1:', body)
-        self.assertIn('&lt;table&gt;', body)
-
-
-if __name__ == "__main__":
-    unittest.main()

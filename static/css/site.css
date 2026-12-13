@@ -93,11 +93,11 @@ button { cursor: pointer; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip-path: inset(50%); border: 0; white-space: nowrap;
 }
-.skip-link {
+.skip-link, .skip-link:hover {
   position: absolute; top: -100px; left: 1rem; z-index: 100;
-  padding: 0.65rem 1rem; color: #fff; background: var(--primary-strong); border-radius: 6px;
+  padding: 0.65rem 1rem; color: var(--bg); background: var(--primary-strong); border-radius: 6px;
 }
-.skip-link:focus { top: 0.75rem; color: #fff; }
+.skip-link:focus { top: 0.75rem; }
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
 .section { padding-block: clamp(2.8rem, 6vw, 4.5rem); scroll-margin-top: calc(var(--header-height) + 16px); }
 .section + .section { border-top: 1px solid var(--line); }

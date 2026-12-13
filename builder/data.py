@@ -9,8 +9,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import json
 from typing import Any
+from urllib.parse import SplitResult
 
 from . import markdown as md
+from .config import BLOG_SOURCE_DIR, DATA_DIR, ROOT
+from .papers import PAPER_TYPES, VENUE_METADATA_BY_NAME, venue_metadata
 from .validation import (
     DataError,
     bool_value,
@@ -23,13 +26,6 @@ from .validation import (
     text_value,
     url_value,
     year_value,
-)
-from .config import (
-    BLOG_SOURCE_DIR,
-    DATA_DIR,
-    PAPER_TYPES,
-    ROOT,
-    venue_metadata,
 )
 
 
@@ -65,16 +61,17 @@ def _require(obj: dict[str, Any], key: str, where: str) -> Any:
     return obj[key]
 
 
-def _check_local_url(url: str, where: str) -> None:
+def _check_local_url(url: str, where: str) -> SplitResult:
     """Local links (assets/..., blogs/..., teaching/...) must exist or be generated."""
     parsed = url_value(url, where)
     if parsed.scheme:
-        return
+        return parsed
     target = local_target(ROOT, parsed.path)
     if parsed.path.lstrip("/").startswith("assets/") or parsed.path == "CV.pdf":
         if not target.is_file():
             raise DataError(f"{where}: linked file does not exist: {url}")
     # blogs/... and teaching/... are validated post-build by builder.checks.
+    return parsed
 
 
 def _validate_papers(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
@@ -127,10 +124,11 @@ def _validate_papers(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], lis
                 )
         if ptype == "working":
             status = _require(paper, "status", where)
-            if venue is not None and not status.casefold().endswith(venue.casefold()):
+            phrase = " ".join(status.split()).casefold()
+            if venue and any(name.casefold() in phrase for name in VENUE_METADATA_BY_NAME):
                 raise DataError(
-                    f"{where}: working-paper status must end with its canonical "
-                    f"venue '{venue}'"
+                    f"{where}: omit the venue from status, e.g. 'Under review at'. "
+                    "The venue is appended automatically."
                 )
 
         for extra in ("student_authors", "corresponding"):
@@ -184,6 +182,48 @@ def _validate_profile(profile: dict[str, Any]) -> dict[str, Any]:
     return profile
 
 
+def _course_modules(course: dict[str, Any], where: str) -> list[dict[str, Any]]:
+    """Expand shared course materials into the links used by the course template."""
+    default_url = course.get("default_link_url")
+    can_link_page = False
+    if "default_link_url" in course:
+        parsed = _check_local_url(default_url, f"{where} default_link_url")
+        can_link_page = (
+            parsed.scheme in ("", "http", "https")
+            and parsed.path.lower().endswith(".pdf")
+            and "#" not in default_url
+        )
+    if "default_link_label" in course:
+        text_value(course["default_link_label"], f"{where} default_link_label")
+
+    modules = list_value(_require(course, "modules", where), f"{where} modules")
+    resolved = []
+    for index, raw in enumerate(modules):
+        location = f"{where} modules[{index}]"
+        module = object_value(raw, location).copy()
+        for key in ("title", "description"):
+            text_value(_require(module, key, location), f"{location} {key}")
+        _optional_strings(module, ("code", "link_label", "link_url"), location)
+        url = module.get("link_url", default_url)
+        if "page" in module:
+            page = module.pop("page")
+            if type(page) is not int or page <= 0:
+                raise DataError(f"{location} page: expected a positive integer")
+            if "link_url" in module:
+                raise DataError(f"{location}: use either page or link_url")
+            if not can_link_page:
+                raise DataError(f"{location}: page requires a PDF default_link_url without a fragment")
+            url = f"{default_url}#page={page}"
+        if url:
+            if url != default_url:
+                _check_local_url(url, location)
+            module["link_url"] = url
+            if "default_link_label" in course:
+                module.setdefault("link_label", course["default_link_label"])
+        resolved.append(module)
+    return resolved
+
+
 def _validate_teaching(payload: dict[str, Any]) -> dict[str, Any]:
     courses = list_value(_require(payload, "courses", "teaching.json"), "teaching.json courses")
     seen: set[str] = set()
@@ -202,12 +242,7 @@ def _validate_teaching(payload: dict[str, Any]) -> dict[str, Any]:
             for key in ("audience", "prerequisites"):
                 if key in course:
                     text_value(course[key], f"{where} {key}")
-            for module in list_value(_require(course, "modules", where), f"{where} modules"):
-                for key in ("title", "description"):
-                    text_value(_require(module, key, f"{where} module"), f"{where} module {key}")
-                _optional_strings(module, ("code", "link_label", "link_url"), f"{where} module")
-                if module.get("link_url"):
-                    _check_local_url(module["link_url"], f"{where} module")
+            course["modules"] = _course_modules(course, where)
     return payload
 
 

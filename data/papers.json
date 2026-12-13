@@ -1,5 +1,5 @@
 {
-  "_comment": "Source of truth for papers on the website; CV.tex and CV.pdf are maintained separately. Fields: type = working|journal|conference|thesis; optional venue is the canonical full name, with its badge abbreviation inferred during the build (omit it or use null for no venue pill). Author metadata student_authors, alphabetical, and corresponding is retained for reference. Publications use venue + volume/number/pages; working papers use venue + status (and optional note). selected = appears in Home 'Selected Papers'.",
+  "_comment": "Source of truth for papers on the website; CV.tex and CV.pdf are maintained separately. Fields: type = working|journal|conference|thesis; optional venue is the canonical full name, with its badge abbreviation inferred during the build (omit it or use null for no venue pill). Author metadata student_authors, alphabetical, and corresponding is retained for reference. Publications use venue + volume/number/pages; working papers use a status phrase such as 'Under review at' followed by the separately stored venue. Without a venue, use a complete status. selected = appears in Home 'Selected Papers'.",
   "highlight_authors": ["Wei You"],
   "papers": [
     {
@@ -47,7 +47,7 @@
       "topic": "Queueing Theory",
       "authors": ["Guodong Pang","Wei You"],
       "corresponding": ["Wei You"],
-      "status": "Under review at Mathematics of Operations Research",
+      "status": "Under review at",
       "venue": "Mathematics of Operations Research",
       "abstract": "We study a two-dimensional degenerate stochastic differential equation with oblique reflection and spectrally positive strictly stable noise of index in $(1,2)$, motivated by join-the-shortest-queue systems with heavy-tailed interarrival times. A polynomial–exponential Lyapunov function and fixed-time minorization establish positive Harris recurrence and exponential ergodicity in weighted total variation. We construct the invariant law from a stable path and prove its absolute continuity. Regulator identities describe stationary dependence and recover the joint Laplace transform from the queue marginal. Idleness inherits the classical stable Ornstein–Uhlenbeck tail; the queue has a sharp exponential tail with a polynomial prefactor whose power is half the stable index and a positive constant represented through regeneration. Conditional on small idleness, idleness divided by the conditioning threshold and the queue converge to independent beta and size-biased limits. Under large-queue conditioning, normalized idleness and queue excess converge to independent Mittag–Leffler and exponential limits.",
       "links": [
@@ -68,7 +68,7 @@
       "corresponding": [
         "Wei You"
       ],
-      "status": "Under review at Mathematics of Operations Research",
+      "status": "Under review at",
       "venue": "Mathematics of Operations Research",
       "abstract": "We study how routing information determines stationary congestion in many-server systems with Poisson arrivals and homogeneous exponential servers. We consider policies that prioritize idle servers and choose queues stochastically no longer than a uniform choice. In nondegenerate slowdown, where spare capacity is fixed, we identify population laws from the fraction of queues with waiting jobs at each population level. We establish these laws for one-job priority, join-idle-queue, and idle-first sampling. One-job priority attains the join-the-shortest-queue population law and mean delays; further queue information can improve limiting delays in convex order without changing their means. In the super-Halfin–Whitt and Halfin–Whitt regimes, every such policy has the same stationary limits. Our estimates bound idleness-weighted occupancy tails in terms of ordinary tails, uniformly over queue-length thresholds and policies. They also yield process convergence and limit interchange for initial laws uniformly dominated by stationarity, with convergent scaled initial states.",
       "links": [
@@ -84,7 +84,7 @@
       "selected": false,
       "topic": "Transfer Learning and Causal Inference",
       "authors": ["Huichen Zhu", "Wei You", "Annie Qu"],
-      "status": "Under review at Journal of the American Statistical Association",
+      "status": "Under review at",
       "venue": "Journal of the American Statistical Association",
       "abstract": "Algorithmic fairness has attracted growing attention as data-driven decision systems are increasingly deployed in high-stakes domains such as healthcare. Most existing work focuses on associational fairness or counterfactual fairness grounded in structural causal models. Yet in clinical decision-making, fairness should be judged by actions: who receives which treatment and how those choices causally shape benefits and harms across groups. Associational criteria can hold while treatment allocation remains inequitable, and counterfactual notions often rely on strong, untestable modeling assumptions. We propose a two-stage framework that first predicts individual potential outcomes and then enforces a causal fairness constraint on treatment recommendations by aligning decision-relevant representations across sensitive groups within strata defined by predicted potential outcomes. Simulations show near-perfect principal fairness with predictive performance close to the first-stage estimators despite information loss from transport-based alignment. We further apply the method to the Medical Information Mart for Intensive Care IV (MIMIC-IV) database and obtain clinically plausible predicted strata proportions. Because true strata are unobserved, we assess fairness using surrogate criteria, including statistical parity and a decomposition-based estimate of the direct causal effect of the sensitive attribute on treatment assignment, and observe improved parity under these measures. Overall, our results support causal fairness as a practical objective for equitable clinical decision policies under complex time-series data.",
       "links": []
@@ -101,7 +101,7 @@
       "student_authors": ["Xinyu Liu"],
       "alphabetical": true,
       "corresponding": ["Wei You"],
-      "status": "Preparing submission to Operations Research",
+      "status": "Preparing submission to",
       "venue": "Operations Research",
       "abstract": "We study pure exploration with heterogeneous per-measurement costs. An agent sequentially selects among $K$ arms whose observation laws belong to (possibly structured) canonical exponential families, and each pull incurs an arm- and instance-dependent cost. The goal is to identify an instance-dependent answer (e.g., best arm, thresholding bandits, or Pareto set identification) while maximizing the rate at which the posterior probability of error decays per unit spent budget. We characterize the optimal cost-normalized posterior error exponent as the value of a maximin program that trades off statistical discrimination against the average cost, and show that no adaptive sampling rule can exceed this exponent. By working with the cost normalization, the exponent is characterized by a concave maximization problem. Motivated by this characterization, we develop a cost-aware pure exploration algorithm. The resulting dynamics is inherently nonsmooth and set-valued due to argmin operations, boundary effects, and normalization. We analyze the stochastic iterates through a continuous-time approximation based on differential inclusions and prove that, under mild regularity conditions, the algorithm attains the optimal cost-normalized posterior error exponent almost surely. Our results provide a general asymptotic optimality guarantee for cost-aware pure exploration beyond best-arm identification, covering broad exploration queries, exponential-family rewards, and structured bandit models, with substantially lower per-iteration computational overhead than optimize-then-track baselines such as Track-and-Stop.",
       "links": []
@@ -118,7 +118,7 @@
       "student_authors": ["Xinyu Liu"],
       "alphabetical": true,
       "corresponding": ["Wei You"],
-      "status": "Preparing submission to Operations Research",
+      "status": "Preparing submission to",
       "venue": "Operations Research",
       "note": "Short version appeared at NeurIPS 2025 MLxOR Workshop.",
       "abstract": "We study pure exploration in structured stochastic multi-armed bandits, aiming to efficiently identify the correct hypothesis from a finite set of alternatives. For a broad class of tasks, asymptotic analyses reduce to a maximin optimization that admits a two-player zero-sum game interpretation between an experimenter and a skeptic: the experimenter allocates measurements to rule out alternatives while the skeptic proposes alternatives. We reformulate the game by allowing the skeptic to adopt a mixed strategy, yielding a concave–convex saddle-point problem. This viewpoint leads to Frank–Wolfe Self-Play (FWSP): a projection-free, regularization-free, tuning-free method whose one-hot updates on both sides match the bandit sampling paradigm. However, structural constraints introduce sharp pathologies that complicate algorithm design and analysis: our linear-bandit case study exhibits nonunique optima, optimal designs with zero mass on the best arm, bilinear objectives, and nonsmoothness at the boundary. We address these challenges via a differential-inclusion argument, proving convergence of the game value for best-arm identification in linear bandits. Our analysis proceeds through a continuous-time limit: a differential inclusion with a Lyapunov function that decays exponentially, implying a vanishing duality gap and convergence to the optimal value. Although Lyapunov analysis requires differentiability of the objective, which is not guaranteed on the boundary, we show that along continuous trajectories the algorithm steers away from pathological nonsmooth points and achieves uniform global convergence to the optimal game value. We then embed the discrete-time updates into a perturbed flow and show that the discrete game value also converges. Building on FWSP, we further propose a learning algorithm based on posterior sampling. Numerical experiments demonstrate game-value convergence with a vanishing duality gap.",

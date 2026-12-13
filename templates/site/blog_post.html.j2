@@ -1,20 +1,15 @@
 {% extends 'base.html.j2' %}
+{% from 'partials/blog_tags.html.j2' import blog_tags %}
 
 {% block main %}
     <article class="section post">
       <div class="container post-layout">
         <header class="post-header">
-          <p><a class="chip" href="../index.html#blog">&larr; All posts</a></p>
+          <p><a class="chip" href="{{ root }}index.html#blog">&larr; All posts</a></p>
           <h1>{{ post.title }}</h1>
           <div class="post-meta">
             <time datetime="{{ post.date }}">{{ post.date_label }}</time>
-            {% if post.tags %}
-            <div class="blog-tags">
-              {% for tag in post.tags %}
-              <span class="blog-tag">{{ tag }}</span>
-              {% endfor %}
-            </div>
-            {% endif %}
+            {{ blog_tags(post.tags) }}
           </div>
           <p class="post-summary">{{ post.summary }}</p>
         </header>

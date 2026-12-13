@@ -18,62 +18,62 @@
         "Choose and evaluate inventory policies when demand is uncertain and replenishment takes time.",
         "Use Bellman equations to choose an action for each state in a Markov decision process."
       ],
+      "default_link_url": "assets/teaching/IEDA3250/notes.pdf",
       "modules": [
         {
           "code": "PDF",
           "title": "Fall 2026 lecture notes",
           "description": "All seven chapters and six appendices, including proofs, worked calculations, and reference material.",
-          "link_label": "Open course notes (PDF)",
-          "link_url": "assets/teaching/IEDA3250/notes.pdf"
+          "link_label": "Open course notes (PDF)"
         },
         {
           "code": "CH1",
           "title": "Introduction",
           "description": "Use a canteen queue to identify the system state, describe how it changes, and choose a measure of performance.",
           "link_label": "Open Chapter 1",
-          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=5"
+          "page": 5
         },
         {
           "code": "CH2",
           "title": "Markov Chains",
           "description": "Forecast transitions over several steps, find the time to reach a target, and calculate long-run state probabilities.",
           "link_label": "Open Chapter 2",
-          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=42"
+          "page": 42
         },
         {
           "code": "CH3",
           "title": "Poisson Processes",
           "description": "Calculate arrival counts and waiting times, then see what happens when arrival streams are combined or split.",
           "link_label": "Open Chapter 3",
-          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=150"
+          "page": 150
         },
         {
           "code": "CH4",
           "title": "Continuous-Time Markov Chains",
           "description": "Build a model from transition rates and use flow balance to analyze birth-and-death processes.",
           "link_label": "Open Chapter 4",
-          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=236"
+          "page": 236
         },
         {
           "code": "CH5",
           "title": "Queueing",
           "description": "Relate queue length to waiting time with Little’s law and compare systems with limited capacity, pooled servers, or variable service times.",
           "link_label": "Open Chapter 5",
-          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=289"
+          "page": 289
         },
         {
           "code": "CH6",
           "title": "Stochastic Inventory Models",
           "description": "Start with a single stocking decision, then examine how order costs and delivery lead times affect replenishment.",
           "link_label": "Open Chapter 6",
-          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=375"
+          "page": 375
         },
         {
           "code": "CH7",
           "title": "Markov Decision Processes",
           "description": "Use dynamic programming to choose actions over a finite horizon or maximize discounted rewards over an infinite horizon.",
           "link_label": "Open Chapter 7",
-          "link_url": "assets/teaching/IEDA3250/notes.pdf#page=445"
+          "page": 445
         }
       ]
     },
@@ -95,76 +95,58 @@
         "Apply model selection, regularization, and cross-validation for predictive performance.",
         "Compare and deploy classification methods based on data characteristics and evaluation metrics."
       ],
+      "default_link_url": "assets/teaching/IEDA5270/handout.pdf",
+      "default_link_label": "Open Handout",
       "modules": [
         {
           "code": "CH1",
           "title": "Review of Probability Theory",
-          "description": "Events, conditional probability, random variables, expectation, transformations, and multivariate distributions as the foundation for inference.",
-          "link_label": "Open Handout",
-          "link_url": "assets/teaching/IEDA5270/handout.pdf"
+          "description": "Events, conditional probability, random variables, expectation, transformations, and multivariate distributions as the foundation for inference."
         },
         {
           "code": "CH2",
           "title": "Properties of a Random Sample",
-          "description": "Sampling distributions, moment generating functions, order statistics, LLN/CLT, and delta-method approximations.",
-          "link_label": "Open Handout",
-          "link_url": "assets/teaching/IEDA5270/handout.pdf"
+          "description": "Sampling distributions, moment generating functions, order statistics, LLN/CLT, and delta-method approximations."
         },
         {
           "code": "CH3",
           "title": "Principles of Data Reduction",
-          "description": "Sufficient, minimal sufficient, and complete statistics, with factorization and exponential-family perspectives.",
-          "link_label": "Open Handout",
-          "link_url": "assets/teaching/IEDA5270/handout.pdf"
+          "description": "Sufficient, minimal sufficient, and complete statistics, with factorization and exponential-family perspectives."
         },
         {
           "code": "CH4",
           "title": "Point Estimation",
-          "description": "Method of moments, maximum likelihood, Fisher information, Cramer-Rao bounds, and unbiased estimation under sufficiency/completeness.",
-          "link_label": "Open Handout",
-          "link_url": "assets/teaching/IEDA5270/handout.pdf"
+          "description": "Method of moments, maximum likelihood, Fisher information, Cramer-Rao bounds, and unbiased estimation under sufficiency/completeness."
         },
         {
           "code": "CH5",
           "title": "Hypothesis Testing",
-          "description": "Test construction, simple and composite hypotheses, UMP tests, likelihood-ratio methods, and sequential testing principles.",
-          "link_label": "Open Handout",
-          "link_url": "assets/teaching/IEDA5270/handout.pdf"
+          "description": "Test construction, simple and composite hypotheses, UMP tests, likelihood-ratio methods, and sequential testing principles."
         },
         {
           "code": "CH6",
           "title": "Confidence Set",
-          "description": "Confidence-set construction via pivotal quantities and test inversion, plus asymptotic, bootstrap, and Bayesian intervals.",
-          "link_label": "Open Handout",
-          "link_url": "assets/teaching/IEDA5270/handout.pdf"
+          "description": "Confidence-set construction via pivotal quantities and test inversion, plus asymptotic, bootstrap, and Bayesian intervals."
         },
         {
           "code": "CH7",
           "title": "Regression Models",
-          "description": "Multiple linear regression, least squares theory, inference, nested model tests, diagnostics, Box-Cox transforms, spline, and robust methods.",
-          "link_label": "Open Handout",
-          "link_url": "assets/teaching/IEDA5270/handout.pdf"
+          "description": "Multiple linear regression, least squares theory, inference, nested model tests, diagnostics, Box-Cox transforms, spline, and robust methods."
         },
         {
           "code": "CH8",
           "title": "Model Selection and Regularization",
-          "description": "Subset selection, ridge and lasso shrinkage, model criteria (Adjusted R2/Cp/AIC/BIC), and cross-validation workflows.",
-          "link_label": "Open Handout",
-          "link_url": "assets/teaching/IEDA5270/handout.pdf"
+          "description": "Subset selection, ridge and lasso shrinkage, model criteria (Adjusted R2/Cp/AIC/BIC), and cross-validation workflows."
         },
         {
           "code": "CH9",
           "title": "Generalized Linear Model",
-          "description": "Logistic and Poisson regression, exponential-family formulation, estimation algorithms, and GLM inference/testing.",
-          "link_label": "Open Handout",
-          "link_url": "assets/teaching/IEDA5270/handout.pdf"
+          "description": "Logistic and Poisson regression, exponential-family formulation, estimation algorithms, and GLM inference/testing."
         },
         {
           "code": "CH10",
           "title": "Classification Methods",
-          "description": "LDA/QDA, k-NN, tree-based ensembles, and SVM methods for supervised classification tasks.",
-          "link_label": "Open Handout",
-          "link_url": "assets/teaching/IEDA5270/handout.pdf"
+          "description": "LDA/QDA, k-NN, tree-based ensembles, and SVM methods for supervised classification tasks."
         }
       ]
     },
@@ -186,75 +168,66 @@
         "Run hypothesis tests and interpret p-values responsibly.",
         "Build and interpret basic linear regression models."
       ],
+      "default_link_label": "Open Slides",
       "modules": [
         {
           "code": "T0a",
           "title": "Course Introduction",
           "description": "Course goals, data-driven engineering decisions, and the role of statistics in the IEDA curriculum.",
-          "link_label": "Open Slides",
           "link_url": "assets/teaching/IEDA2540/T0a_introduction.pdf"
         },
         {
           "code": "T0b",
           "title": "Sampling Foundations",
           "description": "Population vs. sample, sampling bias, and how sampling design impacts inference quality.",
-          "link_label": "Open Slides",
           "link_url": "assets/teaching/IEDA2540/T0b_sampling.pdf"
         },
         {
           "code": "T1",
           "title": "Descriptive Statistics",
           "description": "Summary measures and visual diagnostics for understanding variation and central tendency.",
-          "link_label": "Open Slides",
           "link_url": "assets/teaching/IEDA2540/T1_descriptive.pdf"
         },
         {
           "code": "T2",
           "title": "Probability Distributions",
           "description": "Discrete and continuous distributions, random variables, and model assumptions used in practice.",
-          "link_label": "Open Slides",
           "link_url": "assets/teaching/IEDA2540/T2_distributions.pdf"
         },
         {
           "code": "T3a",
           "title": "Random Samples",
           "description": "Sampling distributions, law of large numbers intuition, and central limit theorem viewpoints.",
-          "link_label": "Open Slides",
           "link_url": "assets/teaching/IEDA2540/T3_random_sample.pdf"
         },
         {
           "code": "T3b",
           "title": "Point Estimation",
           "description": "Estimators, bias, variance, MSE tradeoffs, and principles for good estimator construction.",
-          "link_label": "Open Slides",
           "link_url": "assets/teaching/IEDA2540/T3_point_estimation.pdf"
         },
         {
           "code": "T4",
           "title": "Confidence Intervals",
           "description": "Interval construction, interpretation under repeated sampling, and common misuse patterns.",
-          "link_label": "Open Slides",
           "link_url": "assets/teaching/IEDA2540/T4_confidence_interval.pdf"
         },
         {
           "code": "T5",
           "title": "Hypothesis Testing",
           "description": "Null/alternative setup, type I/II errors, p-values, power, and practical test selection.",
-          "link_label": "Open Slides",
           "link_url": "assets/teaching/IEDA2540/T5_hypothesis_testing.pdf"
         },
         {
           "code": "T6",
           "title": "Comparing Multiple Samples",
           "description": "Inference with more than two groups, model assumptions, and interpretation of group differences.",
-          "link_label": "Open Slides",
           "link_url": "assets/teaching/IEDA2540/T6_comparing_multiple_samples.pdf"
         },
         {
           "code": "T7",
           "title": "Linear Regression",
           "description": "Model fitting, coefficient interpretation, diagnostics, and prediction in engineering contexts.",
-          "link_label": "Open Slides",
           "link_url": "assets/teaching/IEDA2540/T7_regression.pdf"
         }
       ]

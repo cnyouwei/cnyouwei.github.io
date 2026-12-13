@@ -12,7 +12,7 @@
     <span class="paper-year">{{ paper.year }}</span>
   </div>
   <h4 class="paper-title">{{ paper.title }}</h4>
-  <p class="paper-authors">{{ paper.authors_html }}</p>
+  <p class="paper-authors">{{ paper.authors | author_list(highlight_authors) }}</p>
   {% if paper.citation %}
   <p class="paper-venue">{{ paper.citation }}</p>
   {% endif %}

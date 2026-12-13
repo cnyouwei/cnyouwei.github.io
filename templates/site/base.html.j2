@@ -1,4 +1,7 @@
 {# Shared shell; page metadata and dependency configuration come from the builder. #}
+{% macro asset_url(path) -%}
+  {{ root }}{{ path }}?v={{ asset_versions[path] }}
+{%- endmacro %}
 <!DOCTYPE html>
 <html lang="en" data-page="{{ page_id }}">
 <head>
@@ -25,19 +28,18 @@
   <meta name="twitter:description" content="{{ page_description }}">
   <meta name="twitter:image" content="{{ share_image_url }}">
   <meta name="twitter:image:alt" content="{{ profile.avatar.alt }}">
-  <link rel="icon" type="image/svg+xml" href="{{ root }}favicon.svg?v={{ asset_versions['favicon.svg'] }}">
+  <link rel="icon" type="image/svg+xml" href="{{ asset_url('favicon.svg') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   {# Fraunces: serif display headings (600). Inter: body/UI (400-600). #}
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   {% if page_id == 'home' and profile.name_cn %}
-  {# The only CJK on the site is the name "尤为" (home only); subset to those glyphs. #}
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&text=%E5%B0%A4%E4%B8%BA&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&text={{ profile.name_cn | urlencode }}&display=swap" rel="stylesheet">
   {% endif %}
   <script>{{ theme_init_js }}</script>
-  <link rel="stylesheet" href="{{ root }}css/site.css?v={{ asset_versions['css/site.css'] }}">
+  <link rel="stylesheet" href="{{ asset_url('css/site.css') }}">
   {% if page_id == 'blog-post' %}
-  <link rel="stylesheet" href="{{ root }}css/blog.css?v={{ asset_versions['css/blog.css'] }}">
+  <link rel="stylesheet" href="{{ asset_url('css/blog.css') }}">
   {% endif %}
   <script id="site-config" type="application/json">{{ runtime_config | tojson }}</script>
   {% if page_id == 'home' %}
@@ -57,9 +59,9 @@
       <a class="back-to-top" href="#top" aria-label="Back to top">Top &uarr;</a>
     </div>
   </footer>
-  <script src="{{ root }}js/site.js?v={{ asset_versions['js/site.js'] }}" defer></script>
+  <script src="{{ asset_url('js/site.js') }}" defer></script>
 {% for src in page_scripts %}
-  <script src="{{ root }}js/{{ src }}?v={{ asset_versions['js/' ~ src] }}" defer></script>
+  <script src="{{ asset_url('js/' ~ src) }}" defer></script>
 {% endfor %}
 </body>
 </html>

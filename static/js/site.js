@@ -93,12 +93,30 @@
         setOpen(false, true);
       }
     });
-    document.addEventListener('click', event => {
+    const closeOutside = event => {
       if (nav.classList.contains('open') && !event.target.closest('.nav-controls')) setOpen(false);
-    });
+    };
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
     media.addEventListener('change', () => setOpen(false));
     toggle.hidden = false;
     header.classList.add('nav-ready');
+  }
+
+  /* Coalesce each layout reader's events into one update per animation frame. */
+  function onLayoutChange(update) {
+    let pending = false;
+    const schedule = () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        update();
+      });
+    };
+    window.addEventListener('resize', schedule);
+    document.addEventListener('wy:layoutchange', schedule);
+    return schedule;
   }
 
   /* Shared by section navigation and the blog TOC. Handles direct hash jumps,
@@ -115,10 +133,8 @@
 
     const header = document.querySelector('.site-header');
     let lastCurrent = null;
-    let pending = false;
 
     const update = () => {
-      pending = false;
       const atBottom = window.scrollY > 0
         && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       let current = atBottom ? pairs.at(-1)[1] : pairs[0][1];
@@ -138,15 +154,8 @@
       }
     };
 
-    const schedule = () => {
-      if (!pending) {
-        pending = true;
-        requestAnimationFrame(update);
-      }
-    };
+    const schedule = onLayoutChange(update);
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    document.addEventListener('wy:layoutchange', schedule);
     update();
   }
 
@@ -156,10 +165,8 @@
     const selector = '[data-scroll-label], div.arithmatex, mjx-container[display="true"]';
     const attrs = ['tabindex', 'role', 'aria-label'];
     const originals = new WeakMap();
-    let pending = false;
 
     const update = () => {
-      pending = false;
       for (const el of document.querySelectorAll(selector)) {
         const overflowing = el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1;
         if (overflowing && !originals.has(el)) {
@@ -180,14 +187,7 @@
       }
     };
 
-    const schedule = () => {
-      if (!pending) {
-        pending = true;
-        requestAnimationFrame(update);
-      }
-    };
-    window.addEventListener('resize', schedule);
-    document.addEventListener('wy:layoutchange', schedule);
+    const schedule = onLayoutChange(update);
     document.fonts.addEventListener('loadingdone', schedule);
     schedule();
   }
