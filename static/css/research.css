@@ -88,6 +88,18 @@
   color: var(--text-muted); font-size: 0.9375rem; line-height: 1.75;
 }
 
+/* Let the browser own disclosure state and recalculate the height as math loads. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports selector(details::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    .paper-abstract::details-content {
+      display: flow-root; interpolate-size: allow-keywords;
+      block-size: 0; opacity: 0.45; overflow: clip;
+      transition: block-size 180ms ease, opacity 160ms ease, content-visibility 180ms allow-discrete;
+    }
+    .paper-abstract[open]::details-content { block-size: auto; opacity: 1; }
+  }
+}
+
 @media (max-width: 54rem) {
   .controls { grid-template-columns: minmax(0, 1fr) 9.5rem 9.5rem; }
   .search { grid-column: 1 / -1; border-bottom: 1px solid var(--line); }

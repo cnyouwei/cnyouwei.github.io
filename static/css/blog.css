@@ -48,13 +48,16 @@
 .post-toc :focus-visible { outline-offset: -3px; }
 .post-toc ul { list-style: none; margin: 0.7rem 0 0; padding: 0; }
 .post-toc__item a {
-  display: block; padding: 0.32rem 0.7rem 0.32rem 1rem;
-  border-left: 2px solid transparent;
+  display: block; position: relative; padding: 0.32rem 0.7rem 0.32rem 1rem;
   color: var(--text-muted); line-height: 1.45; text-decoration: none; overflow-wrap: anywhere;
-  transition: color 140ms ease, border-color 140ms ease;
+  transition: color 140ms ease;
 }
 .post-toc__item a:hover { color: var(--primary); }
-.post-toc__item a.active { color: var(--primary-strong); border-left-color: var(--accent); }
+.post-toc__item a.active { color: var(--primary-strong); }
+.post-toc__item .section-marker { inset: 0 auto 0 0; width: 2px; }
+@media (forced-colors: active) {
+  .post-toc__item a.active { text-decoration: underline; }
+}
 .post-toc__item--sub a { padding-left: 1.8rem; font-size: 0.8rem; }
 
 .post-body h2, .post-body h3, .post-body h4 { scroll-margin-top: calc(var(--header-height) + 20px); }

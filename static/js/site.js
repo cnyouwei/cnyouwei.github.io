@@ -4,6 +4,7 @@
 
   const root = document.documentElement;
   const config = JSON.parse(document.getElementById('site-config').textContent);
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
   function targetFromHash(hash) {
     if (!hash) return null;
@@ -63,7 +64,11 @@
       const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
       manual = true;
       try { localStorage.setItem('wy-theme', theme); } catch {}
-      apply(theme);
+      if (motion.matches && document.startViewTransition) {
+        document.startViewTransition(() => apply(theme));
+      } else {
+        apply(theme);
+      }
     });
     query.addEventListener('change', event => {
       if (!manual) apply(event.matches ? 'dark' : 'light');
@@ -119,6 +124,21 @@
     return schedule;
   }
 
+  /* The marker lives inside its link, so it follows font and layout changes.
+     Animate only the distance from its previous position and size. */
+  function moveMarker(marker, link) {
+    const before = motion.matches && marker.isConnected && marker.getBoundingClientRect();
+    marker.getAnimations?.().forEach(animation => animation.cancel());
+    link.append(marker);
+    if (!before?.width || !before.height || !marker.animate) return;
+    const after = marker.getBoundingClientRect();
+    if (!after.width || !after.height) return;
+    const offset = `translate(${before.left - after.left}px, ${before.top - after.top}px)`;
+    const scale = `scale(${before.width / after.width}, ${before.height / after.height})`;
+    marker.animate([{ transform: `${offset} ${scale}` }, { transform: 'none' }],
+      { duration: 190, easing: 'ease-out' });
+  }
+
   /* Shared by section navigation and the blog TOC. Handles direct hash jumps,
      fast scrolling, and short final sections at the bottom of the page. */
   function trackSections(links) {
@@ -132,6 +152,9 @@
     if (!pairs.length) return;
 
     const header = document.querySelector('.site-header');
+    const marker = document.createElement('span');
+    marker.className = 'section-marker';
+    marker.setAttribute('aria-hidden', 'true');
     let lastCurrent = null;
 
     const update = () => {
@@ -152,6 +175,7 @@
         if (active) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       }
+      moveMarker(marker, current);
     };
 
     const schedule = onLayoutChange(update);
