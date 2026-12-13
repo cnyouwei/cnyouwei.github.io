@@ -78,6 +78,28 @@ class OfflineSmoke(BrowserTest):
         papers = json.loads((ROOT / "data" / "papers.json").read_text(encoding="utf-8"))
         cls.paper_count = len(papers["papers"])
 
+    def test_sticky_header_switches_theme_in_one_frame(self):
+        for width, touch in ((1120, False), (390, True)):
+            with self.subTest(width=width):
+                page = self.page(width, is_mobile=touch, has_touch=touch)
+                page.emulate_media(reduced_motion="no-preference")
+                self.visit(page)
+                before, first, final = page.locator(".site-header").evaluate("""async header => {
+                    window.scrollTo({top: 1000, behavior: 'instant'});
+                    const brand = header.querySelector('.brand');
+                    const read = () => [brand.getBoundingClientRect().top, getComputedStyle(brand).color,
+                        getComputedStyle(header).backgroundColor];
+                    const before = read();
+                    header.querySelector('.theme-toggle').click();
+                    const first = read();
+                    await Promise.allSettled(document.getAnimations().map(a => a.finished));
+                    return [before, first, read()];
+                }""")
+                self.assertEqual(before[0], first[0])
+                self.assertNotEqual(before[1], first[1])
+                self.assertNotEqual(before[2], first[2])
+                self.assertEqual(first, final)
+
     def test_menu_keyboard_order(self):
         for width in (375, 760):
             with self.subTest(width=width):

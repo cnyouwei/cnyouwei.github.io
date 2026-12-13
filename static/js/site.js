@@ -64,11 +64,7 @@
       const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
       manual = true;
       try { localStorage.setItem('wy-theme', theme); } catch {}
-      if (motion.matches && document.startViewTransition) {
-        document.startViewTransition(() => apply(theme));
-      } else {
-        apply(theme);
-      }
+      apply(theme);
     });
     query.addEventListener('change', event => {
       if (!manual) apply(event.matches ? 'dark' : 'light');
