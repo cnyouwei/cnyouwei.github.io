@@ -53,10 +53,6 @@ html { scroll-behavior: smooth; }
   animation-duration: 200ms;
   animation-timing-function: ease-in-out;
 }
-/* Switch the sticky bar as one layer so its text stays legible through the page fade. */
-:root:active-view-transition .site-header { view-transition-name: site-header; }
-::view-transition-group(site-header) { animation-duration: 0s; }
-:root:active-view-transition .site-header :is(a, button) { transition: none; }
 body {
   display: flex;
   flex-direction: column;
