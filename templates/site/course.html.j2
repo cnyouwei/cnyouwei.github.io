@@ -3,20 +3,55 @@
 {% block main %}
     <article class="section course">
       <div class="container">
-        <p><a class="chip" href="{{ root }}index.html#teaching">&larr; All courses</a></p>
-        <header class="section-header">
+        <header class="course-head">
+          <a class="back-link" href="{{ root }}index.html#teaching">← All courses</a>
           <h1>{{ course.title }}</h1>
-          <p class="muted">{{ course.code }} &middot; {{ course.period }}</p>
+          <p class="course-byline">{{ course.code }} · {{ course.period }} · {{ course.institution }}</p>
+          <p class="course-overview">{{ course.overview }}</p>
         </header>
 
-        <div class="split-grid">
-          <article class="panel">
-            <h2>Course Snapshot</h2>
-            <dl class="snapshot">
-              <dt>Institution</dt>
-              <dd>{{ course.institution }}</dd>
-              <dt>Period</dt>
-              <dd>{{ course.period }}</dd>
+        <div class="course-body">
+          <section>
+            <h2>Materials</h2>
+            {# A shared document can have its own introductory entry before the chapters. #}
+            {% set shared = course.default_link_url %}
+            {% set first = course.modules[0] %}
+            {% set has_intro = shared and first and first.link_url == shared and first.code == 'PDF' %}
+            {% if shared %}
+            <div class="course-resource">
+              <a href="{{ resolve_url(shared, root) }}"{{ link_attrs(shared) }}>
+                {{ first.title if has_intro else course.default_link_label or 'Course materials' }}
+                <span aria-hidden="true">↗</span>
+              </a>
+              {% if has_intro %}<p>{{ first.description }}</p>{% endif %}
+            </div>
+            {% endif %}
+            <ol class="syllabus" role="list">
+              {% for module in (course.modules[1:] if has_intro else course.modules) %}
+              <li>
+                <span class="lesson-code">{{ module.code or '%02d' | format(loop.index) }}</span>
+                <div>
+                  <h3>{{ module.title }}</h3>
+                  <p>{{ module.description }}</p>
+                </div>
+                {% if module.link_url and module.link_url != shared %}
+                <a class="lesson-link" href="{{ resolve_url(module.link_url, root) }}"{{ link_attrs(module.link_url) }}>
+                  {% if module.page %}
+                  Page {{ module.page }}
+                  {% else %}
+                  {{ module.link_label or 'Open resource' }}
+                  {% endif %}
+                  <span class="sr-only"> · {{ module.title }}</span>
+                </a>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ol>
+          </section>
+
+          <aside class="course-details" aria-label="Course details">
+            {% if course.audience or course.prerequisites %}
+            <dl>
               {% if course.audience %}
               <dt>Audience</dt>
               <dd>{{ course.audience }}</dd>
@@ -26,38 +61,16 @@
               <dd>{{ course.prerequisites }}</dd>
               {% endif %}
             </dl>
-            <p>{{ course.overview }}</p>
-          </article>
-          <article class="panel">
-            <h2>Learning Outcomes</h2>
-            <ul class="stack-list">
+            {% endif %}
+            {% if course.outcomes %}
+            <h2>Learning outcomes</h2>
+            <ul>
               {% for outcome in course.outcomes %}
               <li>{{ outcome }}</li>
-              {% else %}
-              <li>Learning outcomes will be posted soon.</li>
               {% endfor %}
             </ul>
-          </article>
-        </div>
-
-        <header class="section-header">
-          <h2>Materials</h2>
-        </header>
-        <div class="course-grid">
-          {% for module in course.modules %}
-          <article class="course-card">
-            {% if module.code %}
-            <div class="course-meta">
-              <span class="badge badge--code">{{ module.code }}</span>
-            </div>
             {% endif %}
-            <h3>{{ module.title }}</h3>
-            <p>{{ module.description }}</p>
-            {% if module.link_url %}
-            <a class="chip" href="{{ resolve_url(module.link_url, root) }}"{{ link_attrs(module.link_url) }}>{{ module.link_label or 'Open resource' }}</a>
-            {% endif %}
-          </article>
-          {% endfor %}
+          </aside>
         </div>
       </div>
     </article>

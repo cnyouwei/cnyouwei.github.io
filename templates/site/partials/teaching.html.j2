@@ -1,0 +1,25 @@
+    <section class="section" id="teaching">
+      <div class="container">
+        <header class="section-header">
+          <h2>Teaching</h2>
+        </header>
+        <div class="course-index">
+          {% for course in courses %}
+          <article>
+            <h3>
+              {% if course.path %}
+              <a href="{{ course.path }}">{{ course.title }}&nbsp;<span aria-hidden="true">→</span></a>
+              {% else %}
+              {{ course.title }} <span class="course-soon">Coming soon</span>
+              {% endif %}
+            </h3>
+            <p class="course-index-meta">{{ course.code }} <span>{{ course.period }}</span></p>
+            <p class="course-summary">
+              {{ course.summary }}
+              {% if not course.path %}<br>{{ course.institution }}{% endif %}
+            </p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>

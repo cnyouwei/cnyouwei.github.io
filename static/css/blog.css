@@ -1,40 +1,61 @@
 /* Blog reading layout, code examples and diagram presentation. */
 
 :root {
-  --code-bg: #101729;
-  --code-text: #e5e9f0;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --code-bg: color-mix(in srgb, var(--surface) 60%, var(--surface-soft));
+  --code-command: #6841a0;
+  --code-symbol: #92401d;
+  --code-string: #14634e;
+  --code-value: #9c3150;
 }
 
 @media screen {
-  :root[data-theme="dark"] { --code-bg: #0b1120; --code-text: #dbe2ec; }
+  :root[data-theme="dark"] {
+    --code-bg: color-mix(in srgb, var(--surface) 60%, var(--bg));
+    --code-command: #ccb3ff;
+    --code-symbol: #ffba89;
+    --code-string: #92d9bd;
+    --code-value: #ff9cb5;
+  }
 }
 
 /* Reading pages: one title, one native TOC, and a bounded prose column. */
-.post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 220px; column-gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
-.post-header { grid-column: 1; grid-row: 1; min-width: 0; max-width: 70ch; }
+.post-layout {
+  display: grid; grid-template-columns: minmax(0, 68ch) 232px;
+  justify-content: center; align-items: start; column-gap: clamp(2rem, 4vw, 3.5rem);
+}
+.post-layout:not(:has(.post-toc)) { grid-template-columns: minmax(0, 68ch); }
+@media screen {
+  .post-layout { font-size: clamp(1.0625rem, 1rem + 0.15vw, 1.125rem); }
+}
+.post-header { grid-column: 1; grid-row: 1; min-width: 0; }
 .post-header h1 { font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1.2; }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.85rem; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.82rem; }
 .post-meta .blog-tags { padding-left: 0.85rem; border-left: 1px solid var(--line); }
-.post-summary { margin-bottom: 2rem; color: var(--text-muted); font-size: 1.04rem; }
-.post-body { grid-column: 1; grid-row: 2; min-width: 0; width: 100%; max-width: 70ch; overflow-wrap: anywhere; }
+.post-summary { margin-bottom: 2rem; color: var(--text-muted); }
+.post-body { grid-column: 1; grid-row: 2; min-width: 0; line-height: 1.75; overflow-wrap: anywhere; }
 
 .post-toc {
   grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--header-height) + 24px);
   max-height: calc(100dvh - var(--header-height) - 48px); overflow-y: auto;
-  min-width: 0; padding-left: 1rem; border-left: 1px solid var(--line); font-size: 0.85rem;
+  min-width: 0; border-left: 1px solid var(--line); font-size: 0.85rem;
 }
-.post-toc summary { padding-block: 0.25rem; color: var(--text); cursor: pointer; font-weight: 600; }
+.post-toc, .post-toc nav {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--line-strong) 65%, transparent) transparent;
+}
+.post-toc summary { padding: 0.25rem 1rem; color: var(--text); cursor: pointer; font-weight: 600; }
+.post-toc :focus-visible { outline-offset: -3px; }
 .post-toc ul { list-style: none; margin: 0.7rem 0 0; padding: 0; }
 .post-toc__item a {
-  display: block; padding: 0.3rem 0.55rem;
-  border-left: 2px solid transparent; border-radius: 0 4px 4px 0;
+  display: block; padding: 0.32rem 0.7rem 0.32rem 1rem;
+  border-left: 2px solid transparent;
   color: var(--text-muted); line-height: 1.45; text-decoration: none; overflow-wrap: anywhere;
-  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  transition: color 140ms ease, border-color 140ms ease;
 }
 .post-toc__item a:hover { color: var(--primary); }
-.post-toc__item a.active { color: var(--primary); font-weight: 500; background: var(--primary-soft); border-left-color: var(--primary); }
-.post-toc__item--sub a { padding-left: 1.1rem; font-size: 0.8rem; }
+.post-toc__item a.active { color: var(--primary-strong); border-left-color: var(--accent); }
+.post-toc__item--sub a { padding-left: 1.8rem; font-size: 0.8rem; }
 
 .post-body h2, .post-body h3, .post-body h4 { scroll-margin-top: calc(var(--header-height) + 20px); }
 .post-body h2 { font-size: 1.6rem; margin-top: 2.2em; }
@@ -48,30 +69,44 @@
 .post-body th, .post-body td { border: 1px solid var(--line); padding: 0.55em 0.75em; text-align: left; }
 .post-body th { background: var(--surface-soft); }
 .post-body code { font-family: var(--font-mono); font-size: 0.88em; padding: 0.1em 0.25em; border-radius: 3px; background: var(--surface-soft); overflow-wrap: anywhere; }
-.post-body pre { position: relative; max-width: 100%; overflow-x: auto; margin: 1.5em 0; padding: 2.6rem 1rem 1rem; border-radius: 6px; background: var(--code-bg); color: var(--code-text); line-height: 1.65; }
-.post-body pre code { padding: 0; background: transparent; color: inherit; font-size: 0.8rem; white-space: pre; overflow-wrap: normal; }
-.post-body pre code.hljs { padding: 0; background: transparent; }
+.post-body pre, .latex-example { margin: 1.6rem 0; border: 1px solid var(--line); border-radius: 8px; }
+.post-body pre {
+  position: relative; max-width: 100%; overflow-x: auto; padding: 1rem;
+  background: var(--code-bg); font: 0.875rem/1.65 var(--font-mono);
+}
+.post-body pre:has(> .copy-button) { padding-top: 2.7rem; }
+.post-body pre code { padding: 0; background: transparent; font: inherit; white-space: pre; overflow-wrap: normal; }
+
+/* Theme the tokens locally so a theme switch never has to reload or reparse code. */
+.hljs :is(.hljs-keyword, .hljs-title, .hljs-tag, .hljs-name) { color: var(--code-command); }
+.hljs :is(.hljs-built_in, .hljs-symbol, .hljs-meta, .hljs-attr) { color: var(--code-symbol); }
+.hljs :is(.hljs-string, .hljs-regexp, .hljs-link) { color: var(--code-string); }
+.hljs :is(.hljs-number, .hljs-literal, .hljs-variable, .hljs-type) { color: var(--code-value); }
+.hljs .hljs-comment { color: var(--text-muted); font-style: italic; }
 
 .copy-button {
-  position: absolute; top: 0.5rem; right: 0.6rem; min-height: 28px;
-  border: 1px solid #4c5a73; border-radius: 4px; padding: 0.15rem 0.6rem;
-  background: #223047; color: #e5e9f0; font-size: 0.8rem; font-weight: 500;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  position: absolute; top: 0.45rem; right: 0.65rem; min-height: 1.9rem;
+  border: 1px solid var(--line); border-radius: 5px; padding: 0.2rem 0.65rem;
+  background: var(--surface); color: var(--primary); font: 500 0.8rem/1.4 var(--font-sans);
+  transition: color 140ms ease, border-color 140ms ease;
 }
-.copy-button:hover { background: #314361; border-color: #7184a5; }
-.copy-button:focus-visible { outline-color: #fff; }
+.copy-button:hover { color: var(--primary-strong); border-color: var(--primary); }
 
-.latex-example { margin: 1.5rem 0; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; }
-.latex-example__source { position: relative; min-width: 0; background: var(--code-bg); }
-.latex-example__label, .latex-example__output figcaption { margin: 0; padding: 0.6rem 0.9rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.latex-example__source .latex-example__label { padding-right: 5rem; color: #d3dce8; border-bottom: 1px solid #2e3b52; }
-.latex-example__source > .copy-button { top: 0.34rem; right: 0.55rem; }
-.post-body .latex-example__source pre { margin: 0; padding: 0.95rem 1rem; border-radius: 0; }
-.latex-example__output { min-width: 0; margin: 0; padding: 0 0.8rem 0.8rem; color: #202a35; background: #fff; border-top: 1px solid var(--line); }
-.latex-example__output figcaption { padding-left: 0; color: #56616d; }
-.latex-example__output img { width: auto; max-width: 100%; height: auto; margin-inline: auto; }
+/* Matching headers join each source/result pair. The compiled page stays paper white. */
+.latex-example { overflow: clip; }
+.latex-example__source { position: relative; }
+.latex-example__label, .latex-example__output figcaption {
+  margin: 0; padding: 0.8rem 1rem; border-bottom: 1px solid var(--line);
+  color: var(--text-muted); background: var(--surface-soft);
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; line-height: 1.6; text-transform: uppercase;
+}
+.latex-example__label { padding-right: 5.5rem; }
+.latex-example__source pre { margin: 0; border: 0; border-radius: 0; }
+.latex-example__source pre:focus-visible { outline-offset: -3px; }
+.latex-example__output { margin: 0; background: #fff; border-top: 1px solid var(--line); }
+.latex-example__output img { margin-inline: auto; padding: 1rem; }
 
-.post-body pre.mermaid { padding: 1rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); text-align: center; }
+.post-body pre.mermaid { background: var(--surface); text-align: center; }
 .post-body pre.mermaid svg { display: block; min-width: 40rem; max-width: 100%; height: auto; margin-inline: auto; }
 
 /* Math is allowed to scroll inside its own line instead of widening the page. */
@@ -101,9 +136,9 @@ span.arithmatex { display: inline-block; max-width: 100%; vertical-align: baseli
 .post-body pre.mermaid .node:is(.tone1, .tone2, .tone3, .tone4, .tone5, .neutral, .accent) .nodeLabel { color: var(--node-text) !important; }
 
 @media (max-width: 880px) {
-  .post-layout { display: flex; flex-direction: column; }
-  .post-header, .post-body { width: 100%; max-width: 70ch; margin-inline: auto; }
-  .post-toc { position: static; width: 100%; max-width: 70ch; max-height: none; margin: 0 auto 2rem; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; }
+  .post-layout { grid-template-columns: minmax(0, 68ch); }
+  .post-body, .post-toc { grid-column: 1; grid-row: auto; }
+  .post-toc { position: static; max-height: none; margin-bottom: 2rem; padding-block: 0.6rem; border: 1px solid var(--line); border-radius: 6px; }
   .post-toc[open] nav { max-height: 50dvh; overflow-y: auto; }
 }
 
@@ -116,10 +151,8 @@ span.arithmatex { display: inline-block; max-width: 100%; vertical-align: baseli
 }
 
 @media print {
-  :root, :root[data-theme="dark"] { --code-bg: #f3f3f3; --code-text: #000; }
   .copy-button, .post-toc { display: none !important; }
   .post-layout { display: block; }
-  .post-header, .post-body { max-width: none; }
   .post-body pre { white-space: pre-wrap; padding: 0.8rem; overflow: visible; }
   .post-body pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
   .post-body table, .table-scroll, div.arithmatex, mjx-container { overflow: visible !important; }

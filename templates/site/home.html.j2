@@ -5,116 +5,46 @@
 {% block main %}
     <section class="hero section" id="home">
       <div class="container hero-grid">
-        <div class="hero-portrait">
-          <img src="{{ profile.avatar.src }}" width="{{ profile.avatar.width }}" height="{{ profile.avatar.height }}"
-               alt="{{ profile.avatar.alt }}" fetchpriority="high">
-        </div>
-        <div class="hero-content">
+        <div class="hero-identity">
           <h1>{{ profile.name }}{% if profile.name_cn %} <span class="name-cn" lang="zh-Hans">{{ profile.name_cn }}</span>{% endif %}</h1>
           <p class="hero-title">
             {% for line in profile.position %}{{ line }}{% if not loop.last %}<br>{% endif %}
             {% endfor %}
           </p>
-          <div class="hero-links">
-            {% for link in profile.links %}
-            {% set icon = link_icon(link.icon) | trim %}
-            {% set icon_only = link.icon_only and icon %}
-            <a class="chip{% if icon_only %} chip--icon-only{% endif %}" href="{{ link.url }}"{% if icon_only %} aria-label="{{ link.label }}"{% endif %}{{ link_attrs(link.url) }}>
-              {{ icon }}
-              {% if not icon_only %}
-              {{ link.label }}
-              {% endif %}
-            </a>
-            {% endfor %}
-          </div>
-          <div class="hero-note">{{ profile.research_focus }}</div>
+        </div>
+        <img class="hero-portrait" src="{{ profile.avatar.src }}" width="{{ profile.avatar.width }}" height="{{ profile.avatar.height }}"
+             alt="{{ profile.avatar.alt }}" fetchpriority="high">
+        <p class="hero-note">{{ profile.research_focus }}</p>
+        <div class="hero-links">
+          {% for link in profile.links %}
+          {% set icon = link_icon(link.icon) | trim %}
+          {% set icon_only = link.icon_only and icon %}
+          <a class="profile-link{% if link.icon == 'cv' %} cv-link{% endif %}" href="{{ link.url }}" aria-label="{{ link.label }}"{{ link_attrs(link.url) }}>
+            {{ icon }}
+            {% if not icon_only %}<span>{{ link.label }}</span>{% endif %}
+          </a>
+          {% endfor %}
         </div>
       </div>
 
-      <div class="container">
-        <div class="spotlight">
+      <div class="container spotlight">
         <h2>Selected Papers</h2>
         <ul class="selected-list">
           {% for paper in selected_papers %}
+          {% set url = paper.links[0].url if paper.links else '#paper-' ~ paper.id %}
           <li>
             <span class="paper-year">{{ paper.year }}</span>
             <span class="selected-entry">
-              {% if paper.links %}
-              <a href="{{ paper.links[0].url }}"{{ link_attrs(paper.links[0].url) }}>{{ paper.title }}</a>
-              {% else %}
-              <a href="#paper-{{ paper.id }}">{{ paper.title }}</a>
-              {% endif %}
+              <a href="{{ url }}"{{ link_attrs(url) }}>{{ paper.title }}</a>
               {% if paper.selected_venue %}<span class="selected-venue">{{ paper.selected_venue }}</span>{% endif %}
             </span>
           </li>
           {% endfor %}
         </ul>
-        </div>
       </div>
     </section>
 
-    <section class="section" id="research">
-      <div class="container">
-        <header class="section-header">
-          <h2>Research</h2>
-        </header>
-
-        <div class="controls" data-research-controls hidden>
-          <div class="control-group">
-            <label class="select-field">
-              <span class="sr-only">Filter by type</span>
-              <select id="typeFilter" aria-label="Filter by type">
-                <option value="all">All Types</option>
-                {% for paper_type, label in badge_labels.items() %}
-                <option value="{{ paper_type }}">{{ label }}</option>
-                {% endfor %}
-              </select>
-            </label>
-            <label class="select-field">
-              <span class="sr-only">Filter by topic</span>
-              <select id="topicFilter" aria-label="Filter by topic">
-                <option value="all">All Topics</option>
-                {% for topic in topics %}
-                <option value="{{ topic }}">{{ topic }}</option>
-                {% endfor %}
-              </select>
-            </label>
-            <label class="select-field">
-              <span class="sr-only">Sort papers</span>
-              <select id="sortOrder" aria-label="Sort papers">
-                <option value="chronological">Newest first</option>
-                <option value="topic">By topic</option>
-              </select>
-            </label>
-          </div>
-          <label class="search">
-            <span class="sr-only">Search papers</span>
-            <input id="paperSearch" type="search" placeholder="Search title, authors, venue, topic">
-          </label>
-        </div>
-
-        <div class="papers-status-row">
-          <p id="papers-status" class="papers-status" role="status" aria-live="polite" aria-atomic="true">{{ (working_papers | length) + (publications | length) }} papers</p>
-          <button id="clearFilters" class="clear-filters" type="button" hidden>Clear filters</button>
-        </div>
-        <div id="papersList">
-          {% for group, title, papers in [
-            ('publications', 'Publications', publications),
-            ('working', 'Working Papers', working_papers)
-          ] %}
-          <section class="paper-group" data-group="{{ group }}">
-            <h3 class="paper-group-title">{{ title }}</h3>
-            <div class="paper-list">
-              {% for paper in papers %}
-              {% include 'partials/paper.html.j2' %}
-              {% endfor %}
-            </div>
-          </section>
-          {% endfor %}
-          <p class="papers-empty" hidden>No papers match the current filters.</p>
-        </div>
-      </div>
-    </section>
+{% include 'partials/research.html.j2' %}
 
     <section class="section" id="talks">
       <div class="container">
@@ -153,31 +83,7 @@
       </div>
     </section>
 
-    <section class="section" id="teaching">
-      <div class="container">
-        <header class="section-header">
-          <h2>Teaching</h2>
-        </header>
-        <div class="course-grid">
-          {% for course in courses %}
-          <article class="course-card">
-            <div class="course-meta">
-              <span class="badge {{ 'badge--published' if course.published else 'badge--soon' }}">
-                {{ 'Published' if course.published else 'Coming Soon' }}
-              </span>
-              <span class="course-period">{{ course.period }}</span>
-            </div>
-            <h3>{{ course.code }} · {{ course.title }}</h3>
-            <p class="course-institution">{{ course.institution }}</p>
-            <p>{{ course.summary }}</p>
-            {% if course.path %}
-            <a class="chip" href="{{ course.path }}">Open course page</a>
-            {% endif %}
-          </article>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
+{% include 'partials/teaching.html.j2' %}
 
     <section class="section" id="team">
       <div class="container">

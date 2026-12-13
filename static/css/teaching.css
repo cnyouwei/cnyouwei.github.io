@@ -1,0 +1,66 @@
+/* Teaching index and course syllabi */
+.course-index article {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline;
+  gap: 0.35rem 2rem; border-top: 1px solid var(--line); padding-block: 1.3rem;
+}
+.course-index article:last-child { padding-bottom: 0; }
+.course-index h3 { margin: 0; font-size: 1.25rem; line-height: 1.4; }
+.course-index h3 a { text-decoration-color: transparent; }
+.course-index h3 a:hover { text-decoration-color: currentColor; }
+.course-index p, .syllabus p, .course-resource p {
+  margin: 0; max-width: 75ch; color: var(--text-muted); font-size: 0.93rem;
+}
+.course-index .course-index-meta {
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; font-size: 0.83rem; font-variant-numeric: tabular-nums;
+}
+.course-index-meta span { min-width: 5.3em; text-align: right; }
+.course-soon { margin-left: 0.4em; white-space: nowrap; font: 500 0.8rem var(--font-sans); letter-spacing: 0; color: var(--accent); }
+
+.course { overflow-wrap: anywhere; }
+.course-head h1 { margin-bottom: 0.7rem; text-wrap: balance; }
+.course-byline { margin-bottom: 1.4rem; color: var(--text-muted); font-size: 0.9rem; }
+.course-overview { max-width: 76ch; margin: 0; font-size: 1.05rem; }
+.course-body {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+.course-resource {
+  padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--surface-soft);
+  margin-bottom: 1.2rem; font-weight: 600;
+}
+.course-resource p { margin-top: 0.25rem; font-weight: 400; }
+.syllabus { padding: 0; margin: 0; list-style: none; }
+.syllabus li {
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr) fit-content(9rem);
+  gap: 0.45rem 1rem; align-items: baseline; padding-block: 1.2rem; border-top: 1px solid var(--line);
+}
+.syllabus li > div:last-child { grid-column: 2 / -1; }
+.syllabus h3 { margin: 0 0 0.3rem; font-size: 1.18rem; line-height: 1.35; }
+.lesson-code { color: var(--accent); font-size: 0.82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lesson-link { justify-self: end; text-align: right; font-size: 0.87rem; font-variant-numeric: tabular-nums; }
+.course-details { font-size: 0.93rem; }
+.course-details dl { margin: 0 0 2rem; }
+.course-details dt { font-weight: 600; }
+.course-details dd { margin: 0.2rem 0 1rem; color: var(--text-muted); }
+.course-details h2 { font-size: 1.3rem; }
+.course-details ul { padding-left: 1.15em; margin: 0; }
+.course-details li { padding-left: 0.25em; margin-bottom: 0.75em; }
+.course-details li::marker { color: var(--accent); }
+
+@media (max-width: 880px) {
+  .course-body { grid-template-columns: minmax(0, 1fr); }
+  .course-details { max-width: 70ch; }
+}
+@media (max-width: 700px) {
+  .course-index article { grid-template-columns: minmax(0, 1fr); }
+  .course-index .course-index-meta { column-gap: 0.85rem; }
+  .course-index-meta span { min-width: 0; }
+}
+@media (max-width: 560px) {
+  .syllabus li { grid-template-columns: 2.6rem minmax(0, 1fr); column-gap: 0.65rem; }
+  .lesson-link { grid-column: 2; justify-self: start; text-align: left; padding-block: 0.25rem; }
+}
+@media print {
+  .course-body { display: block; }
+  .course-index article, .course-resource, .syllabus li { break-inside: avoid; }
+}

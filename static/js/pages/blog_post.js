@@ -108,10 +108,7 @@
     if (!blocks.length) return Promise.resolve();
 
     const base = config.hljs_base_url;
-    return Promise.all([
-      site.loadAsset('link', { rel: 'stylesheet', href: `${base}styles/github-dark-dimmed.min.css` }),
-      site.loadAsset('script', { src: `${base}highlight.min.js`, async: true }),
-    ]).then(() => {
+    return site.loadAsset('script', { src: `${base}highlight.min.js`, async: true }).then(() => {
       const needsLatex = blocks.some(block => /language-(latex|tex)\b/.test(block.className));
       return needsLatex
         ? site.loadAsset('script', { src: `${base}languages/latex.min.js`, async: true }).catch(() => {})

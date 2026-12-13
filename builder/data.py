@@ -149,7 +149,7 @@ def _validate_profile(profile: dict[str, Any]) -> dict[str, Any]:
     for key in ("position", "bio", "research_interest_tags"):
         _strings(_require(profile, key, "profile.json"), f"profile.json {key}")
     site = object_value(_require(profile, "site", "profile.json"), "profile.json site")
-    for key in ("title", "meta_description", "footer_affiliation", "base_url"):
+    for key in ("title", "meta_description", "base_url"):
         text_value(_require(site, key, "profile.json site"), f"profile.json site.{key}")
     base = url_value(site["base_url"], "profile.json site.base_url")
     if base.scheme != "https" or base.path not in ("", "/") or base.query or base.fragment:
@@ -206,7 +206,7 @@ def _course_modules(course: dict[str, Any], where: str) -> list[dict[str, Any]]:
         _optional_strings(module, ("code", "link_label", "link_url"), location)
         url = module.get("link_url", default_url)
         if "page" in module:
-            page = module.pop("page")
+            page = module["page"]
             if type(page) is not int or page <= 0:
                 raise DataError(f"{location} page: expected a positive integer")
             if "link_url" in module:

@@ -1,0 +1,64 @@
+    <section class="section" id="research">
+      <div class="container">
+        <header class="section-header research-heading">
+          <h2>Research</h2>
+          <div class="papers-status-row">
+            <button id="clearFilters" class="clear-filters" type="button" hidden>Clear filters</button>
+            <p id="papers-status" class="papers-status" role="status" aria-atomic="true">{{ (working_papers | length) + (publications | length) }} papers</p>
+          </div>
+        </header>
+
+        <div class="controls" data-research-controls hidden>
+          <label class="search">
+            <svg class="research-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.75"/>
+              <path d="m16 16 5 5"/>
+            </svg>
+            <span class="sr-only">Search papers by title, author, venue or topic</span>
+            <input id="paperSearch" type="search" placeholder="Search papers">
+          </label>
+          <label class="select-field topic-field">
+            <span class="sr-only">Filter by topic</span>
+            <select id="topicFilter">
+              <option value="all">All topics</option>
+              {% for topic in topics %}
+              <option value="{{ topic }}">{{ topic }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="select-field">
+            <span class="sr-only">Filter by type</span>
+            <select id="typeFilter">
+              <option value="all">All types</option>
+              {% for paper_type, label in badge_labels.items() %}
+              <option value="{{ paper_type }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="select-field">
+            <span class="sr-only">Sort papers</span>
+            <select id="sortOrder">
+              <option value="chronological">Newest first</option>
+              <option value="topic">By topic</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="papersList">
+          {% for group, title, papers in [
+            ('publications', 'Publications', publications),
+            ('working', 'Working Papers', working_papers)
+          ] %}
+          <section class="paper-group" data-group="{{ group }}">
+            <h3 class="paper-group-title">{{ title }}</h3>
+            <div class="paper-list">
+              {% for paper in papers %}
+              {% include 'partials/paper.html.j2' %}
+              {% endfor %}
+            </div>
+          </section>
+          {% endfor %}
+          <p class="papers-empty" hidden>No papers match the current filters.</p>
+        </div>
+      </div>
+    </section>

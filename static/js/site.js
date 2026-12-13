@@ -139,7 +139,7 @@
         && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       let current = atBottom ? pairs.at(-1)[1] : pairs[0][1];
       if (!atBottom) {
-        const offset = header.getBoundingClientRect().height + 28;
+        const offset = header.getBoundingClientRect().bottom + 28;
         for (const [target, link] of pairs) {
           if (target.getBoundingClientRect().top <= offset) current = link;
         }

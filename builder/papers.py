@@ -97,7 +97,7 @@ def _prepare_paper(paper: dict[str, Any]) -> dict[str, Any]:
     if working:
         selected_venue = citation
     elif venue_name:
-        selected_venue = f"{venue_name}, {paper['status']}" if paper.get("status") else venue_name
+        selected_venue = f"{venue_name} · {paper['status']}" if paper.get("status") else venue_name
     else:
         selected_venue = ""
 

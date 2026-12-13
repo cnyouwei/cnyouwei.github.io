@@ -34,12 +34,18 @@
   {# Fraunces: serif display headings (600). Inter: body/UI (400-600). #}
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   {% if page_id == 'home' and profile.name_cn %}
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&text={{ profile.name_cn | urlencode }}&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300&text={{ profile.name_cn | urlencode }}&display=swap" rel="stylesheet">
   {% endif %}
   <script>{{ theme_init_js }}</script>
   <link rel="stylesheet" href="{{ asset_url('css/site.css') }}">
-  {% if page_id == 'blog-post' %}
+  {% if page_id == 'home' %}
+  <link rel="stylesheet" href="{{ asset_url('css/home.css') }}">
+  <link rel="stylesheet" href="{{ asset_url('css/research.css') }}">
+  {% elif page_id == 'blog-post' %}
   <link rel="stylesheet" href="{{ asset_url('css/blog.css') }}">
+  {% endif %}
+  {% if page_id in ('home', 'course') %}
+  <link rel="stylesheet" href="{{ asset_url('css/teaching.css') }}">
   {% endif %}
   <script id="site-config" type="application/json">{{ runtime_config | tojson }}</script>
   {% if page_id == 'home' %}
@@ -55,8 +61,16 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; {{ build_year }} {{ profile.name }}</p>
-      <p>{{ profile.site.footer_affiliation }}</p>
-      <a class="back-to-top" href="#top" aria-label="Back to top">Top &uarr;</a>
+      <nav class="footer-links" aria-label="Contact">
+        {% for link in profile.links if link.icon in ('email', 'scholar', 'github') %}
+        <a href="{{ resolve_url(link.url, root) }}"{{ link_attrs(link.url) }}>{{ link.label }}</a>
+        {% endfor %}
+      </nav>
+      <a class="back-to-top" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20V4m-7 7 7-7 7 7"/>
+        </svg>
+      </a>
     </div>
   </footer>
   <script src="{{ asset_url('js/site.js') }}" defer></script>
