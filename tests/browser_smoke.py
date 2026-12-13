@@ -214,6 +214,18 @@ class LiveRendering(BrowserTest):
                                 await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
                             }""")
                             self.assert_layout(page)
+                            # A scrolling chart or a clipped label can pass the page width check.
+                            clipped = page.locator("pre.mermaid").evaluate_all("""charts => charts.some(chart => {
+                                if (chart.scrollWidth > chart.clientWidth + 1) return true;
+                                return Array.from(chart.querySelectorAll('.node foreignObject')).some(box => {
+                                    const range = document.createRange();
+                                    range.selectNodeContents(box.firstElementChild);
+                                    const text = range.getBoundingClientRect(), bounds = box.getBoundingClientRect();
+                                    return text.left < bounds.left - 1 || text.right > bounds.right + 1
+                                        || text.top < bounds.top - 1 || text.bottom > bounds.bottom + 1;
+                                });
+                            })""")
+                            self.assertFalse(clipped, "Mermaid diagram or label is clipped")
                             toc = page.locator(".post-toc")
                             if toc.count():
                                 self.assertEqual(toc.evaluate("toc => toc.open"), width > 880)

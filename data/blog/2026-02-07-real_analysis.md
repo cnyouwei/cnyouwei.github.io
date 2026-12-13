@@ -125,20 +125,20 @@ The exercises should be treated as part of the narrative: many of the “obvious
 
 ```mermaid
 flowchart TB
-  top("Ch. 1: Sets and Topology in#nbsp;$$\mathbb{R}^n$$")
-  borel("Borel sigma-ring#nbsp;$$G_\delta / F_\sigma$$, Baire category")
+  top("Ch. 1<br/>Sets and Topology in#nbsp;$$\mathbb{R}^n$$")
+  borel("Borel sigma-ring<br/>$$G_\delta / F_\sigma$$, Baire category")
   goodset("Good-set principle<br/>(preimages)")
 
   ring("Ch. 2.1:#nbsp;$$R_0^n$$,<br/>premeasure#nbsp;$$m_0$$")
-  outer("Ch. 2.2: Outer measure#nbsp;$$m_0^*$$")
-  carath("Ch. 2.3: Caratheodory,#nbsp;$$\mathcal{L}^n$$, Lebesgue measure")
-  reg("Ch. 2.4<br/>Open/closed approximation<br/>(Littlewood 1)")
+  outer("Ch. 2.2<br/>Outer measure#nbsp;$$m_0^*$$")
+  carath("Ch. 2.3<br/>Caratheodory,#nbsp;$$\mathcal{L}^n$$,<br/>Lebesgue measure")
+  reg("Ch. 2.4<br/>Open/closed<br/>approximation<br/>(Littlewood 1)")
 
   measf("Ch. 3<br/>Measurable functions")
   approxf("Simple approximation<br/>Lusin (LW 2)")
-  conv("Ch. 3.3<br/>a.e. and in measure<br/>Egorov (LW 3), Riesz subseq.")
+  conv("Ch. 3.3<br/>a.e. and in measure<br/>Egorov (LW 3),<br/>Riesz subseq.")
 
-  int("Ch. 4: Lebesgue integral#nbsp;$$L^1$$")
+  int("Ch. 4<br/>Lebesgue integral#nbsp;$$L^1$$")
   lim("Ch. 4.3<br/>Fatou / MCT / DCT")
   fub("Ch. 4.5<br/>Tonelli/Fubini<br/>layer-cake")
 

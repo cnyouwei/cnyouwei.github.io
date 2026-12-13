@@ -9,7 +9,7 @@
 .hero-identity h1 { margin-bottom: 0.22em; }
 .name-cn {
   margin-left: 0.18em; color: var(--text-muted);
-  font: 300 0.49em var(--font-cn); letter-spacing: 0.03em; white-space: nowrap;
+  font: 400 0.54em var(--font-cn), serif; letter-spacing: 0.03em; white-space: nowrap;
 }
 .hero-title { margin: 0; color: var(--text-muted); font-size: 0.97rem; line-height: 1.65; }
 .hero-note {

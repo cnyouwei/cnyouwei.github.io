@@ -1,7 +1,7 @@
 /* Blog reading layout, code examples and diagram presentation. */
 
 :root {
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, var(--font-cn), monospace;
   --code-bg: color-mix(in srgb, var(--surface) 60%, var(--surface-soft));
   --code-command: #6841a0;
   --code-symbol: #92401d;
@@ -106,8 +106,26 @@
 .latex-example__output { margin: 0; background: #fff; border-top: 1px solid var(--line); }
 .latex-example__output img { margin-inline: auto; padding: 1rem; }
 
-.post-body pre.mermaid { background: var(--surface); text-align: center; }
-.post-body pre.mermaid svg { display: block; min-width: 40rem; max-width: 100%; height: auto; margin-inline: auto; }
+.post-body pre.mermaid { padding: clamp(0.25rem, 1vw, 0.75rem); background: var(--surface); text-align: center; }
+.post-body pre.mermaid > svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+/* Let glyphs extend into the node padding when SVG dimensions round to fractional pixels. */
+.mermaid .node foreignObject { overflow: visible; }
+/* Mermaid flattens line breaks in mixed math labels into a single nowrap flex row. */
+.mermaid .nodeLabel > div:has(math) { display: block !important; white-space: pre-line !important; }
+.mermaid .nodeLabel .katex { display: inline-block; vertical-align: middle; }
+.diagram-zoom { display: none; }
+@media screen {
+  .post-body pre.mermaid { container-type: inline-size; }
+  @container (width < 40rem) {
+    .diagram-zoom {
+      display: block; position: sticky; left: 0; z-index: 1;
+      border: 0; padding: 0.6rem; background: transparent;
+      font: 500 0.875rem var(--font-sans); color: var(--primary);
+    }
+    .diagram-zoom:hover { text-decoration: underline; }
+    .mermaid > svg.enlarged { min-width: 40rem; }
+  }
+}
 
 /* Only display equations scroll. Inline math needs MathJax's natural text baseline. */
 div.arithmatex { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 0.15rem; }

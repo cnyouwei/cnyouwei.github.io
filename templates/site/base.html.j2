@@ -33,9 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   {# Fraunces: serif display headings (600). Inter: body/UI (400-600). #}
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  {% if page_id == 'home' and profile.name_cn %}
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300&text={{ profile.name_cn | urlencode }}&display=swap" rel="stylesheet">
-  {% endif %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
   <script>{{ theme_init_js }}</script>
   <link rel="stylesheet" href="{{ asset_url('css/site.css') }}">
   {% if page_id == 'home' %}

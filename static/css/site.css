@@ -1,4 +1,13 @@
 /* Shared palette, typography and page layout. */
+/* LXGW WenKai v1.530 for 尤为 and 钟承奎. Other characters use the split webfont. */
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("../fonts/wenkai-names.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+4E3A, U+594E, U+5C24, U+627F, U+949F;
+}
+
 :root {
   color-scheme: light;
   --bg: #faf9f6;
@@ -15,9 +24,9 @@
   --container: 1120px;
   --header-height: 54px;
   --header-extra: 12px;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-cn: "Noto Sans SC", var(--font-sans);
+  --font-cn: "LXGW WenKai", "Kaiti SC", KaiTi;
+  --font-sans: "Inter", var(--font-cn), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Fraunces", var(--font-cn), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 
 :root[data-theme="dark"] {

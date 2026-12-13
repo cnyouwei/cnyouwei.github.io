@@ -57,6 +57,27 @@
     site.trackSections(toc.querySelectorAll('a'));
   }
 
+  function addDiagramZoom(block) {
+    const svg = block.querySelector('svg');
+    if (!svg) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'diagram-zoom';
+    button.textContent = 'Enlarge diagram';
+    button.setAttribute('aria-controls', svg.id);
+    button.addEventListener('click', () => {
+      const large = svg.classList.toggle('enlarged');
+      button.textContent = large ? 'Fit to width' : 'Enlarge diagram';
+      if (large) {
+        const start = (svg.querySelector('.node') || svg).getBoundingClientRect();
+        const frame = block.getBoundingClientRect();
+        block.scrollLeft = start.left + start.width / 2 - frame.left - frame.width / 2;
+      }
+      document.dispatchEvent(new Event('wy:layoutchange'));
+    });
+    block.prepend(button);
+  }
+
   function setupMermaid() {
     const blocks = [...body.querySelectorAll('pre.mermaid')];
     if (!blocks.length) return Promise.resolve();
@@ -85,6 +106,7 @@
             startOnLoad: false,
             theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'default',
             securityLevel: 'strict',
+            flowchart: { nodeSpacing: 24, rankSpacing: 36, padding: 10 },
           });
           for (const block of blocks) {
             block.setAttribute('aria-busy', 'true');
@@ -93,7 +115,10 @@
           }
           return mermaid.run({ nodes: blocks });
         }).then(() => {
-          for (const block of blocks) block.setAttribute('aria-busy', 'false');
+          for (const block of blocks) {
+            addDiagramZoom(block);
+            block.setAttribute('aria-busy', 'false');
+          }
           document.dispatchEvent(new Event('wy:layoutchange'));
         });
         return queue;
