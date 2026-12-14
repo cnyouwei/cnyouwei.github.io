@@ -99,8 +99,7 @@
 .blog-card h3 a { color: var(--text); text-decoration-color: transparent; }
 .blog-card h3 a:hover { color: var(--primary); text-decoration-color: currentColor; }
 .blog-card .blog-date { font-size: 0.78rem; margin-bottom: 0.5rem; }
-.blog-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-top: auto; padding-top: 0.35rem; }
-.blog-more { margin-left: auto; font-size: 0.875rem; }
+.blog-more { align-self: flex-end; margin-top: auto; padding-top: 0.35rem; font-size: 0.875rem; }
 
 @media (max-width: 760px) {
   :root { --year-col: 2.65rem; --year-gap: 0.75rem; }

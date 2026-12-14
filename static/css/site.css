@@ -151,10 +151,6 @@ button { cursor: pointer; }
 .course, .post { padding-top: clamp(1.5rem, 3vw, 2.25rem); }
 .back-link { display: inline-block; margin-bottom: 1.25rem; font-size: 0.9rem; font-weight: 500; }
 
-.blog-tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
-.blog-tag { color: var(--accent); font-size: 0.76rem; }
-.blog-tag + .blog-tag::before { content: "·"; margin-right: 0.35rem; opacity: 0.6; }
-
 mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 0.1em; }
 .math-load-status { padding: 0.7rem; margin-block: 0.8rem; border: 1px solid var(--line); border-radius: 6px; color: var(--text-muted); font: 0.82rem/1.5 var(--font-sans); }
 .math-load-status button { margin-left: 0.6rem; padding: 0.3rem 0.55rem; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface); color: var(--primary); }

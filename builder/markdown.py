@@ -60,13 +60,6 @@ def parse_front_matter(raw: str) -> tuple[dict[str, str], str]:
     return meta, raw[end + 5 :].strip()
 
 
-def parse_tags(raw_tags: str) -> list[str]:
-    text = raw_tags.strip()
-    if text.startswith("[") and text.endswith("]"):
-        text = text[1:-1]
-    return [t.strip().strip("\"'") for t in text.split(",") if t.strip().strip("\"'")]
-
-
 def _heading_text(rendered: str) -> str:
     """Extract visible heading text without mistaking escaped math for HTML."""
     parts: list[str] = []
@@ -191,7 +184,6 @@ def load_post(source: Path) -> dict[str, Any]:
         "date": date,
         "date_label": format_date(date),
         "summary": summary,
-        "tags": parse_tags(meta.get("tags", "")),
         "body_html": body_html,
         "toc": toc,
     }

@@ -2,7 +2,6 @@
 title: A Practical LaTeX Style Guide for Technical Writing
 date: 2026-02-09
 summary: A tutorial for creating clear, consistent, and maintainable technical documents in LaTeX.
-tags: [latex, writing, typesetting]
 ---
 
 LaTeX works best when the source describes the structure and meaning of a document, while the document class controls its appearance.

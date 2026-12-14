@@ -1,6 +1,5 @@
 {% extends 'base.html.j2' %}
 {% from 'partials/icons.html.j2' import link_icon %}
-{% from 'partials/blog_tags.html.j2' import blog_tags %}
 
 {% block main %}
     <section class="hero section" id="home">
@@ -168,10 +167,7 @@
             <p class="blog-date"><time datetime="{{ post.date }}">{{ post.date_label }}</time></p>
             <h3><a href="{{ post.path }}">{{ post.title }}</a></h3>
             <p>{{ post.summary }}</p>
-            <div class="blog-card-foot">
-              {{ blog_tags(post.tags[:2]) }}
-              <a class="blog-more" href="{{ post.path }}">Read post</a>
-            </div>
+            <a class="blog-more" href="{{ post.path }}">Read post</a>
           </article>
           {% else %}
           <p class="muted">No posts yet.</p>

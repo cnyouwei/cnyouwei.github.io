@@ -2,7 +2,6 @@
 title: A Real Analysis Note
 date: 2026-02-07
 summary: A real analysis note I wrote in Chinese in 2011, now refreshed with a complete English translation produced with ChatGPT.
-tags: [math, notes, real analysis]
 ---
 
 Back in 2011, I wrote a set of real analysis notes in Chinese at Nanjing University. They grew out of a course I took with Prof. Zhong Chengkui (钟承奎). It was my first exposure to real analysis, and it was an excellent experience. The course’s level of detail and rigor inspired me to pursue an academic path. Around that time I had just started using LaTeX, and these notes also became a practical way for me to learn it.

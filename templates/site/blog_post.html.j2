@@ -1,5 +1,4 @@
 {% extends 'base.html.j2' %}
-{% from 'partials/blog_tags.html.j2' import blog_tags %}
 
 {% block main %}
     <article class="section post">
@@ -7,10 +6,7 @@
         <header class="post-header">
           <a class="back-link" href="{{ root }}index.html#blog">&larr; All posts</a>
           <h1>{{ post.title }}</h1>
-          <div class="post-meta">
-            <time datetime="{{ post.date }}">{{ post.date_label }}</time>
-            {{ blog_tags(post.tags) }}
-          </div>
+          <time datetime="{{ post.date }}">{{ post.date_label }}</time>
           <p class="post-summary">{{ post.summary }}</p>
         </header>
         {% if post.toc %}
